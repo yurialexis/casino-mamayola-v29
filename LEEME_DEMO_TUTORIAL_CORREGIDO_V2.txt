@@ -1,0 +1,14 @@
+CASINO MAMAYOLA – DEMO / TUTORIAL V2
+
+Base: CASINO_MAMAYOLA_DEMO_TUTORIAL_VERIFICACION_V1.zip
+
+Cambio de esta versión (solo DEMO):
+- El guía analiza toda la mano humana y las cartas sueltas de la mesa antes de que el jugador elija una carta.
+- Busca capturas directas, capturas por suma, formaciones con respaldo válido, QUEDA y parejas disponibles para BURLA.
+- Resalta las cartas de mano y mesa que participan en opciones detectadas.
+- Al seleccionar una carta de mano, filtra la explicación a las jugadas de esa carta.
+- En las formaciones muestra la ecuación real y la carta de respaldo que debe conservarse.
+- No cambia el motor de juego, el reparto, el modo online ni las reglas generales.
+
+Prueba técnica realizada: comprobación sintáctica del JavaScript embebido con Node.js.
+Pendiente: prueba manual en iPhone/Cloudflare para validar el comportamiento visual y las jugadas durante una partida real.

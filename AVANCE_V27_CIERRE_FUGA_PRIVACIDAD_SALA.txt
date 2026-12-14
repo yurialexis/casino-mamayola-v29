@@ -1,0 +1,19 @@
+CASINO MAMAYOLA ONLINE — AVANCE V27
+Fecha: 2026-12-13
+
+CAMBIO REAL
+Se corrigió una fuga de información en el Durable Object de salas:
+- El endpoint GET de consulta ya no devuelve el objeto interno completo; devuelve exclusivamente publicRoom().
+- publicRoom() dejó de copiar propiedades internas mediante spread y ahora construye una lista blanca explícita.
+- La vista pública conserva código, cantidad de jugadores, modalidad, estado, revisión, número de acción, fecha de creación, reloj global y miembros con nombre/puesto/conexión.
+- No expone contraseña, tokens de sesión, estado interno, manos privadas, historial/payloads de acciones, IDs recientes ni commits pendientes.
+
+PRUEBAS
+- node --check worker/index.js: PASS.
+- worker/tests/check_public_room_endpoint_privacy.js: PASS.
+- Todos los worker/tests/*.js y *.mjs: PASS.
+- test_demo_coach_static.js: PASS.
+- test_queda_fijo_solo_captura_igual.js: PASS.
+
+LÍMITE ACTUAL
+Esta corrección mejora privacidad del transporte, pero no convierte todavía al servidor en autoridad de reglas. La integración del motor V3 y la ejecución del bot en el servidor siguen pendientes. No instalar ni desplegar como versión final.

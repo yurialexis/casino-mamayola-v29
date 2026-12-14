@@ -1,0 +1,19 @@
+CASINO MAMAYOLA – DEMO Y REVANCHA V3
+
+BASE DE TRABAJO
+Esta versión parte del ZIP CASINO_MAMAYOLA_DEMO_TUTORIAL_CORREGIDO_V2.zip. Se conserva la estructura y los archivos del proyecto; los cambios funcionales de esta entrega están en index.html.
+
+CAMBIOS INCLUIDOS
+1. DEMO: las combinaciones detectadas se resaltan con colores diferentes (amarillo, celeste, verde, violeta y naranja). Las cartas que comparten color pertenecen a la misma opción. La carta de mano elegida recibe un énfasis adicional.
+2. REVANCHA CONTRA BOTS: al terminar, si el usuario pierde puede pedir revancha; si gana o empata, aparece la solicitud/aceptación de revancha del bot. La decisión es explícita y no se reinicia automáticamente.
+3. ROTACIÓN: al aceptar una revancha, el puesto que comienza avanza una posición respecto de la partida anterior. Se conserva la modalidad seleccionada (2, 3, 4 individuales o 2 contra 2 con bots).
+4. AHORA NO: permite rechazar la revancha y volver al menú sin iniciar otra partida.
+
+ALCANCE
+Esta entrega mejora el DEMO y prueba el flujo de revancha contra bots. La sustitución de una persona por otra en una sala, el código/contraseña de invitación y la espera de participantes reales son funciones de la futura integración online; no se presentan como implementadas en esta versión.
+
+PRUEBAS
+Se ejecutaron comprobaciones de sintaxis JavaScript y pruebas estáticas del tutor. La prueba manual en iPhone/Cloudflare sigue pendiente del usuario.
+
+PARA CLOUDFLARE
+Descomprimir el ZIP y publicar el contenido del proyecto manteniendo la estructura de carpetas.

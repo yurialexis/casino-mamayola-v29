@@ -1,0 +1,22 @@
+CASINO MAMAYOLA ONLINE - V20
+CAMBIO: BURLA CONSERVA EL TURNO
+
+Se corrigio el avance automatico introducido en V19 para respetar una regla ya validada del motor Mamayola: claim-soplada (BURLA) captura la pareja igual y conserva el turno.
+
+Comportamiento del servidor:
+- La BURLA se registra en el diario de acciones, con turnCommitted=false.
+- No avanza el reloj ni cambia el puesto activo.
+- El mismo jugador puede enviar despues su jugada principal dentro del tiempo restante.
+- La compuerta de turno solo considera consumido el turno cuando hay una accion con turnCommitted distinto de false.
+- Se aplica la misma regla a la accion del bot asistente.
+
+Validacion realizada:
+- node --check worker/index.js
+- node --check worker/engine-bridge.js
+- node --check public/online-engine-adapter.js
+- Todas las pruebas de worker/tests/*.js y *.mjs ejecutadas correctamente.
+- Nueva prueba check_burla_preserves_turn.js: 5 comprobaciones aprobadas.
+
+LIMITACION IMPORTANTE:
+Esto corrige el tratamiento de BURLA en el protocolo del servidor. No significa que el motor completo de cartas ya se ejecute en el servidor ni que las partidas online completas esten listas. Las acciones siguen siendo transportadas/registradas; la validacion autoritativa de las reglas del juego y la integracion completa del motor siguen pendientes.
+No instalar como version final.

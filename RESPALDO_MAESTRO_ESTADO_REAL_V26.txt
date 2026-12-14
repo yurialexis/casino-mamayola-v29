@@ -1,0 +1,57 @@
+CASINO MAMAYOLA ONLINE — RESPALDO MAESTRO DE CONTINUIDAD
+Fecha: 13-12-2026
+Corte técnico: V26 — proyección pública y manos privadas por puesto
+
+OBJETIVO
+Convertir el juego local Casino Mamayola / La Montada, conservando la base y motor V3 aprobados, en una experiencia online para jugar desde celulares distintos mediante salas compartidas y sincronizadas.
+
+QUÉ CONTIENE ESTE RESPALDO
+- Código fuente de trabajo actual: index.html, public/, app.js y auxiliares.
+- Worker de Cloudflare / Durable Object: worker/index.js.
+- Puente y validación de acciones: worker/engine-bridge.js.
+- Primer módulo de motor server-side: worker/mamayola-engine.js.
+- Adaptador de transporte cliente: public/online-engine-adapter.js.
+- Pruebas de reloj, turnos, reconexión, idempotencia, BURLA, validación, reparto y privacidad.
+- Configuración de Cloudflare: wrangler.toml y package.json.
+- Notas de cambios y acuerdos técnicos.
+- RESPALDO_REFERENCIAS/BASE_VALIDADA_V3.zip: base original aprobada.
+- RESPALDO_REFERENCIAS/ULTIMA_CONSTRUCCION_V23.zip: referencia de construcción online anterior.
+
+AVANCES IMPLEMENTADOS Y PROBADOS
+- Worker/Durable Object con salas y protocolo de acciones/estado.
+- Reloj global de turno de 120 segundos y controles para evitar que reconectar reinicie el plazo.
+- Recuperación/reintentos e idempotencia de acciones.
+- Compuertas para avance de turno y autorización del bot asistente al vencer el tiempo.
+- Confirmación del estado antes de avanzar al siguiente turno.
+- Corrección V24: las acciones que modifican la mesa, incluida BURLA, esperan commit del nuevo estado; BURLA conserva puesto, turnId y deadline y solo anuncia turno preservado después de persistir el estado.
+- V25: módulo inicial de motor server-side para baraja de 52 cartas y reparto reproducible para 2, 3 y 4 jugadores.
+- V26: proyección de estado público y mano privada por asiento, con pruebas que comprueban que no se expongan deck, manos ajenas ni capturas privadas.
+- Las pruebas disponibles en worker/tests y pruebas raíz indicadas en las notas V24–V26 fueron ejecutadas en sus respectivas etapas y pasaron.
+
+LÍMITES REALES — NO ES TODAVÍA UN JUEGO ONLINE TERMINADO
+- El módulo worker/mamayola-engine.js todavía no está integrado en el flujo real de inicio de sala y ejecución de jugadas.
+- El inicio/reparto del juego online todavía no está controlado íntegramente por el servidor.
+- El worker todavía depende del anfitrión para publicar snapshots de estado; no es aún autoridad única de reglas.
+- Las acciones de cartas todavía no están todas validadas y aplicadas por el motor en el servidor.
+- El bot tiene compuertas de relevo, pero todavía no ejecuta en servidor el algoritmo completo e inteligente de botTurn() del motor V3.
+- No se ha completado ni certificado una partida real entre varios celulares.
+- Por tanto, NO desplegar este respaldo como versión final ni borrar la instalación actual de GitHub/Cloudflare. No instalarlo como reemplazo de producción.
+
+ACUERDOS FUNCIONALES QUE DEBEN CONSERVARSE
+- No cambiar reglas del motor V3 ya aprobadas.
+- No reintroducir moneda ni sorteo para decidir quién inicia; el bot decide el inicio conforme al acuerdo vigente.
+- Reloj global sincronizado de 120 segundos por turno; reconectar no reinicia el tiempo.
+- Si vence el tiempo, el bot asistente toma el puesto y debe realizar una jugada legal. Al volver el humano recupera su puesto sin interrumpir una jugada que el bot ya tomó.
+- BURLA conserva el turno y no consume el turno; su nuevo estado de mesa debe confirmarse/sincronizarse antes de la siguiente acción.
+- Modo 2 contra 2: puestos 1+3 contra 2+4. En doble manejo, el usuario controla los puestos 1 y 3 (o la pareja que corresponda según el modo acordado), sin bot compañero.
+- Salas con código/contraseña, participantes y puestos; sincronización real; chat público y privado; QR voluntario de apoyo; revancha con rotación y sustitución al terminar partida.
+- Probar 2, 3 y 4 celulares, reconexión, reloj, privacidad, bot y revancha antes de dar luz verde.
+
+PUNTO EXACTO PARA CONTINUAR
+Retomar desde esta carpeta y no desde ZIPs antiguos. Mantener BASE_VALIDADA_V3.zip como referencia de reglas. Próxima integración técnica: convertir el estado del motor en estado autoritativo dentro del Durable Object; generar el reparto una sola vez en servidor; enviar a cada asiento solo su mano privada y el estado público; convertir las acciones de cartas en comandos validados/aplicados por el servidor; integrar el botTurn() real; eliminar la dependencia de snapshots del anfitrión; probar partidas completas entre celulares.
+
+REGLA DE ENTREGA
+No generar versiones numeradas sin cambio funcional real. No pedir al usuario que vuelva a explicar reglas ya acordadas. No pedir instalación/prueba en computadora hasta que exista un paquete instalable y se haya completado la validación técnica disponible. No afirmar que hubo prueba con varios teléfonos si no se hizo.
+
+NOTA DE EMPAQUETADO
+Este ZIP excluye HISTORIAL_VERSIONES/ porque contiene copias ZIP anidadas y duplicadas que inflan el archivo. Se conservan el código de trabajo, las notas y las referencias base necesarias para continuar. Los ZIPs históricos originales que estaban en esa carpeta no se modifican en el entorno de trabajo.

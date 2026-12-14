@@ -1,0 +1,20 @@
+CASINO MAMAYOLA ONLINE — V23
+Fecha: 13-12-2026
+
+CAMBIO REAL
+- El Worker ya no acepta publicaciones arbitrarias de estado del anfitrión durante una partida.
+- Se permite publicar el estado inicial únicamente cuando no existe estado previo y todavía no hay acciones.
+- Después, cada snapshot debe estar ligado al actionNo y turnId de la acción pendiente aceptada por el servidor.
+- La confirmación de acción sigue exigiendo una revisión nueva antes de avanzar el reloj.
+- Se eliminó código inalcanzable detrás de un return en la ruta de anuncio manual del reloj.
+
+PRUEBAS
+- Sintaxis del Worker.
+- Sintaxis del adaptador cliente.
+- Suite de pruebas del Worker, incluidas las pruebas nuevas de asociación snapshot/acción.
+
+LÍMITE IMPORTANTE
+Esto endurece el flujo de confirmación, pero NO convierte al Worker en autoridad de reglas. El anfitrión todavía calcula y publica el estado del motor; las reglas originales no se ejecutan dentro del Durable Object. No publicar como juego online terminado.
+
+TAMAÑOS
+El ZIP V22 de 35 MB creció porque contenía ZIPs históricos anidados, incluyendo versiones grandes, no porque el motor de juego se hubiera multiplicado. El código de trabajo ocupa menos de 1 MB; los respaldos comprimidos dentro del ZIP inflaban el paquete. V23 se empaqueta sin ZIPs anidados para que el tamaño represente el proyecto y no copias recursivas.

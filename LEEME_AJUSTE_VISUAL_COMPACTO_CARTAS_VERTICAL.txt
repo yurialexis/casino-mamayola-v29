@@ -1,0 +1,11 @@
+AJUSTE VISUAL — IMG_2689
+
+Se modificó únicamente CSS dentro de casino_review/src/CASINO_LA_MONTADA_PUNTO2/index.html.
+No se modificaron funciones JavaScript ni reglas del motor.
+
+- Se redujo el tamaño de paneles y cartas en orientación horizontal para que el tablero entre mejor en la pantalla.
+- Las cartas de los puestos superior, inferior y laterales conservan formato vertical.
+- Los puestos laterales muestran sus cartas en una cuadrícula 2x2 para evitar que el panel se desborde; las cartas mantienen el mismo tamaño que las demás en pantallas anchas.
+- Se ajustaron espacios, botones y mesa para reducir recortes y desplazamiento.
+
+La distribución se debe validar visualmente en el iPhone en horizontal, especialmente en pantallas estrechas.

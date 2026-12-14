@@ -1,0 +1,12 @@
+CASINO MAMAYOLA ONLINE — V13
+Base: V3 aprobada + infraestructura online V12.
+
+Avance:
+- Nueva capa worker/engine-bridge.js para validar el contrato de acciones del motor.
+- Lista permitida de acciones: captura, montada, queda, descarte, soplada, aumento de montada, recoger formación, formación obligatoria y movimiento del bot.
+- Cada acción humana exige puesto correcto, ID del turno vigente, identificador único y payload estructurado.
+- Se rechazan acciones fuera de turno, antiguas, posteriores al vencimiento, durante el control del bot y payloads excesivos.
+- Se ajustaron pruebas de regresión para comprobar la nueva validación centralizada.
+
+LÍMITE IMPORTANTE:
+Esta versión todavía NO conecta los handlers del motor del navegador (capture, commitBuild, leaveCard, claimSoplada, botTurn) al protocolo. Tampoco ejecuta reglas de cartas en el servidor ni sincroniza una partida completa de extremo a extremo. Es una capa de validación previa para esa integración. No instalar como versión jugable online.

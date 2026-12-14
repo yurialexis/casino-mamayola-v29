@@ -1,0 +1,14 @@
+AJUSTE VISUAL DE LA MONTADA
+
+- Reorganiza únicamente CSS para los modos horizontales.
+- Franjas superior e inferior compactas.
+- Mesa central con el espacio restante.
+- Cartas laterales en orientación horizontal, del mismo tamaño físico que las cartas verticales de arriba/abajo rotadas 90 grados en su proporción visual.
+- En 2 contra 2 y Doble Manejo, el puesto 3 (compañero/segunda mano) se ubica arriba, enfrentado al puesto 1 del usuario; los rivales quedan a izquierda y derecha.
+- En 4 individuales, puesto 2 arriba y puestos 3/4 a los lados.
+- El modo demo 1 contra 1 y el modo clásico de 2 jugadores conservan la vista vertical.
+
+IMPORTANTE: No se modificó el JavaScript del motor. El bloque <script> es idéntico al ZIP de origen.
+
+Verificación: 53 pruebas automatizadas aprobadas; sintaxis JavaScript comprobada; ZIP íntegro.
+La comprobación visual final debe hacerse en el iPhone en orientación horizontal.

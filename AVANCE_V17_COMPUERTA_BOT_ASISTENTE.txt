@@ -1,0 +1,20 @@
+CASINO MAMAYOLA ONLINE — V17
+Avance: compuerta segura para acciones del bot asistente
+
+CAMBIO REAL
+- Se agregó validateBotAction() al puente del motor.
+- El servidor admite el mensaje bot-action solo del anfitrión/controlador autorizado.
+- La acción solo se acepta si la partida está activa, el reloj venció, el Durable Object activó botActive, y el puesto/turnId coinciden.
+- La acción del bot usa el mismo diario durable, numeración global e identificador idempotente que las acciones humanas.
+- Se rechazan acciones de bot antes del vencimiento, de otro puesto, de otro turno, repetidas o remitidas por otro participante.
+
+PRUEBAS
+- node --check worker/index.js: aprobado.
+- node --check worker/engine-bridge.js: aprobado.
+- Todas las pruebas worker/tests/*.js ejecutadas correctamente, incluyendo 6 pruebas nuevas de bot-action gate.
+
+LÍMITE IMPORTANTE
+Esto implementa la compuerta de autorización y registro de una jugada del bot; NO incorpora todavía el algoritmo que elige una jugada ni ejecuta las reglas del motor Mamayola en el servidor. El cliente anfitrión todavía no está conectado al motor online como autoridad única. No desplegar como versión final ni iniciar pruebas familiares de partida real todavía.
+
+SIGUIENTE PASO
+Extraer/adaptar el motor original de index.html para que pueda ejecutarse en un único controlador de partida, generar estados públicos y manos privadas por asiento, y remitir las acciones humanas/bot mediante este protocolo sin alterar las reglas aprobadas.

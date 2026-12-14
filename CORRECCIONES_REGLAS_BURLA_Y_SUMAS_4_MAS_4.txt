@@ -1,0 +1,21 @@
+CORRECCIONES SOBRE EL ZIP BASE: CASINO_LA_MONTADA_AJUSTE_MESA_CRUZ_DOBLE_MANEJO.zip
+
+1) BURla / pareja olvidada
+- BURla se habilita cuando el jugador selecciona expresamente dos cartas sueltas del mismo valor que sigan en la mesa.
+- Ya no depende exclusivamente del indicador de la última captura omitida (missedCapture).
+- Puede reclamarse una pareja que quedó en la mesa desde una vuelta anterior.
+- No recoge cartas automáticamente: deben seleccionarse exactamente las dos cartas iguales.
+- Las cartas no seleccionadas permanecen en la mesa.
+- La BURla no consume el turno.
+- Se conserva el flujo existente de recuperación de una pareja olvidada por los bots.
+
+2) Diferenciar QUEDA de MONTAR usando 4 + 4
+- Con un 4 en la mano y un 4 suelto en la mesa, MONTAR puede formar 8 si el jugador conserva un 8 válido como respaldo.
+- QUEDA sigue siendo independiente: solo conserva valor 4 y exige su propio respaldo 4.
+- Llevar selección sigue disponible para capturar el par de 4 directamente.
+- La prioridad de captura directa se conserva para selecciones de varias cartas; no bloquea el caso específico de una sola carta igual que se suma con la carta jugada.
+
+Alcance
+- No se modificó CSS ni diseño visual.
+- No se cambiaron reglas de As, puntos, reparto, puntuación ni turnos fuera de la lógica solicitada.
+- Se actualizaron/añadieron pruebas automatizadas para estas reglas.

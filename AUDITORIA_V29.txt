@@ -1,0 +1,11 @@
+AUDITORÍA DE CONTINUIDAD — 13/12/2026
+
+Base: CASINO_MAMAYOLA_RESPALDO_TECNICO_V28(1).zip
+Integridad ZIP: comprobada al extraer.
+Archivos de pruebas worker: 22.
+Resultado: 22/22 pasaron.
+Node --check: worker/index.js, worker/engine-bridge.js, worker/mamayola-engine.js y public/online-engine-adapter.js pasaron.
+
+Alcance: estas pruebas validan los casos automatizados existentes y los módulos indicados. No prueban una partida completa en teléfonos ni demuestran que todas las reglas estén conectadas al servidor. No se afirma que el producto esté listo para desplegar.
+
+Hallazgo funcional: worker/mamayola-engine.js implementa reparto/proyecciones y acciones básicas de descarte y BURLA; otras acciones arrojan “Acción aún no implementada en el motor autoritativo”. El flujo del Worker aún contempla que el anfitrión confirme/publica estado. La integración de motor completo y bot inteligente autónomo permanece pendiente.

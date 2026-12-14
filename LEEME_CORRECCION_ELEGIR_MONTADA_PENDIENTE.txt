@@ -1,0 +1,24 @@
+CORRECCIÓN: SELECCIÓN DE MONTADA PENDIENTE (10 O 12)
+
+Se parte del ZIP anterior CASINO_LA_MONTADA_BURLA_LIBRE_Y_SUMAS_4_MAS_4.zip.
+No se reconstruyó el juego.
+
+Problema:
+Cuando había más de una formación pendiente del mismo jugador (por ejemplo, Montada 12 y Montada 10),
+la acción "Recoger formación" elegía automáticamente la primera formación de la mesa, aunque el jugador
+hubiera seleccionado otra.
+
+Corrección:
+- Si el jugador selecciona una formación pendiente concreta, "Recoger formación" recoge esa formación.
+- El botón muestra el valor que va a recoger (por ejemplo, "Recoger formación 10").
+- Si no selecciona una formación concreta, se mantiene la opción predeterminada anterior.
+- La elección se limita a las formaciones pendientes propias del puesto humano activo.
+
+No se alteraron las reglas de QUEDA, BURla, captura normal, ni la lógica de los bots.
+Se modificó únicamente la selección de la formación pendiente y su indicación en el botón.
+
+Validación:
+- 55 pruebas automatizadas: todas aprobadas.
+- Sintaxis del JavaScript inline: correcta.
+- Integridad del ZIP: comprobada.
+La prueba visual final debe realizarse en el iPhone.

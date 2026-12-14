@@ -1,0 +1,13 @@
+CORRECCIÓN: QUEDA FIJO (10-12-2026)
+
+Se conserva la estructura y el motor del ZIP anterior.
+
+Regla aplicada:
+- Una formación declarada QUEDA conserva su valor anunciado.
+- El jugador no puede aumentarla con la acción Aumentar.
+- El bot tampoco puede aumentar una QUEDA rival.
+- La captura de la QUEDA sigue exigiendo una carta del mismo valor (la lógica de captura existente usa canBack con el valor de la formación).
+- Las montadas normales no se marcan como QUEDA; por eso siguen usando su comportamiento habitual.
+- Las cartas sueltas de la mesa todavía pueden combinarse para llegar al valor de la QUEDA al recogerla, si la selección cumple las reglas de captura existentes.
+
+Archivo principal modificado: casino_review/src/CASINO_LA_MONTADA_PUNTO2/index.html

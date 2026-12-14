@@ -1,0 +1,24 @@
+CASINO MAMAYOLA ONLINE — PAQUETE MAESTRO DE RESPALDO V17
+
+BASE VALIDADA: CASINO_MAMAYOLA_DEMO_REVANCHA_COLORES_V3(3).zip
+ÚLTIMA CONSTRUCCIÓN: V17 — COMPUERTA BOT ASISTENTE
+
+Este respaldo contiene el proyecto completo de trabajo, Worker Cloudflare, Durable Object, configuración Wrangler, documentación, pruebas y carpeta HISTORIAL_VERSIONES con los paquetes anteriores.
+
+AVANCE V17:
+- Se añadió una compuerta server-side para aceptar acciones del bot solo desde el controlador/anfitrión autorizado, después del vencimiento real del reloj y con puesto/turnId coincidentes.
+- Las acciones del bot se guardan en el diario durable y comparten numeración e idempotencia con las acciones humanas.
+- Se añadieron seis pruebas específicas de autorización del bot.
+- Sintaxis del Worker y del puente verificada; toda la batería worker/tests/*.js pasó.
+
+NO ES TODAVÍA VERSIÓN FINAL INSTALABLE:
+- No está implementado el algoritmo que decide la jugada del bot.
+- El motor de cartas original todavía no está ejecutándose como autoridad única server-side.
+- El cliente aún no sincroniza una partida real completa entre teléfonos.
+- No desplegar este paquete para partidas reales hasta terminar integración y pruebas multi-dispositivo.
+
+SIGUIENTE PASO TÉCNICO:
+Adaptar el motor original de index.html a una instancia única de partida controlada por el servidor, mantener manos privadas por asiento, sincronizar estados y conectar las acciones humanas y del bot sin modificar reglas aprobadas.
+
+REGLA DE COLABORACIÓN:
+No pedir al usuario que vuelva a explicar las reglas ya validadas. No borrar la instalación actual. Avisar para ir a la computadora solo cuando exista un paquete integrado y listo para despliegue y pruebas reales.

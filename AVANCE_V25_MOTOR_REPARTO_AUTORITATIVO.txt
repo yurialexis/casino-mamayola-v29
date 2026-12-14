@@ -1,0 +1,25 @@
+CASINO MAMAYOLA ONLINE — AVANCE V25
+Fecha: 13-12-2026
+
+CAMBIO REAL
+Se incorporo worker/mamayola-engine.js como primer modulo ejecutable del motor autoritativo. Extrae de la base V3 el armado de baraja, valores, barajado reproducible por semilla, reparto inicial y repartos siguientes.
+
+REGLAS DE REPARTO CONSERVADAS
+- 2 jugadores / demo: 5 cartas iniciales; tandas siguientes 4, 4, 4, 4 y 5 por jugador.
+- 3 jugadores: 4 iniciales por jugador y una carta inicial no-punto en mesa; siguientes tandas 4, 4 y 5.
+- 4 jugadores / equipos / doble manejo: 4 iniciales por jugador; siguientes tandas 4 y 5.
+- Baraja inglesa de 52 cartas, sin duplicados.
+- El puesto inicial debe ser entregado por el servidor; el modulo no introduce sorteo de moneda.
+
+PRUEBAS
+- Nueva prueba worker/tests/check_mamayola_engine_deal.js: valida 52 cartas unicas, reparto por modalidad, carta inicial de 3 jugadores no-punto, semilla reproducible y rechazo de puesto inicial invalido.
+- Suite worker/tests/*.js compatible con CommonJS: aprobada (excepto la nueva prueba ESM, ejecutada separadamente).
+- Suite worker/tests/*.mjs: aprobada.
+- test_demo_coach_static.js: aprobado.
+- test_queda_fijo_solo_captura_igual.js: aprobado.
+
+LIMITES IMPORTANTES
+Este modulo aun no esta conectado al flujo start/action del Durable Object. No valida ni aplica todavia capturas, montadas, QUEDA, BURLA o jugadas del bot en el servidor. El anfitrion aun interviene en los snapshots. Por tanto, V25 es avance interno, NO es instalable ni es una partida online terminada.
+
+SIGUIENTE PASO TECNICO
+Conectar el estado creado por este modulo al Durable Object y definir el reparto privado por asiento, antes de migrar acciones del motor. No habilitar snapshots autoritativos del anfitrion como sustituto del motor.

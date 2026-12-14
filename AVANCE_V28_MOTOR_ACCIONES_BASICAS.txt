@@ -1,0 +1,12 @@
+CASINO MAMAYOLA ONLINE — AVANCE V28
+
+Se amplió worker/mamayola-engine.js con un aplicador puro de acciones del servidor basado en IDs de cartas:
+- leave-card: valida que la carta esté en la mano, impide descartar si hay montada pendiente o si la carta está reservada, mueve la carta a la mesa y detecta la pareja olvidada (missedCapture).
+- claim-soplada (BURLA): exige exactamente dos cartas distintas descubiertas del mismo rango, las mueve a capturadas y conserva el mismo puesto/turno (turnCommitted=false).
+- El estado de entrada no se muta; ante error se rechaza sin alterar la partida.
+
+Pruebas nuevas: worker/tests/check_mamayola_engine_actions.js
+Pruebas ejecutadas: todos los worker/tests/*.js, worker/tests/*.mjs, test_demo_coach_static.js y test_queda_fijo_solo_captura_igual.js. Todas pasan.
+
+LÍMITE IMPORTANTE:
+Estas acciones ya tienen implementación y pruebas en el módulo del motor servidor, pero todavía no están conectadas al flujo de mensajes del Durable Object. Tampoco están implementadas aún aquí las rutas autoritativas de captura, montada, QUEDA, aumento, recogida de formación ni el bot inteligente. Por eso V28 NO es instalable ni reemplaza la versión local.

@@ -1,0 +1,15 @@
+CASINO MAMAYOLA ONLINE — V16
+
+Cambio de esta entrega:
+- El servidor acepta como máximo una acción registrada por turno.
+- El anfitrión no puede avanzar el reloj al siguiente puesto hasta que el turno anterior tenga una acción aceptada o haya vencido y el bot haya tomado el control.
+- Se conserva el límite global de 120 segundos, la secuencia de puestos, el historial durable y la reconexión.
+
+Comprobaciones ejecutadas:
+- node --check worker/index.js
+- node --check worker/engine-bridge.js
+- node worker/tests/check_reconnect_order.js
+- node worker/tests/check_turn_commit_gate.js
+
+LÍMITE IMPORTANTE:
+Esta entrega todavía no es una partida online completa. Las acciones siguen siendo mensajes validados/retransmitidos; el servidor aún no ejecuta las reglas del motor Mamayola ni el bot real. No instalar como versión final. La siguiente fase es portar/compartir el motor de reglas para que el servidor aplique las acciones y genere estados privados por puesto.

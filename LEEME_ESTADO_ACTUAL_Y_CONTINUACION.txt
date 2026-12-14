@@ -1,0 +1,43 @@
+CASINO MAMAYOLA ONLINE — RESPALDO PARA CONTINUAR EN OTRA CONVERSACION
+Fecha del respaldo: 13-12-2026
+Punto de trabajo: V23 — Validacion de estados
+
+CONTENIDO
+- Proyecto fuente de trabajo: index.html, public/index.html, app.js y scripts auxiliares.
+- Worker de Cloudflare y Durable Object: worker/index.js.
+- Puente de validacion: worker/engine-bridge.js.
+- Adaptador de transporte cliente: public/online-engine-adapter.js.
+- Configuracion: wrangler.toml y package.json.
+- Pruebas del Worker: worker/tests/.
+- Documentacion y notas de correcciones/reglas.
+- RESPALDO_REFERENCIAS/BASE_VALIDADA_V3.zip: base original aprobada por el usuario.
+- RESPALDO_REFERENCIAS/ULTIMA_CONSTRUCCION_V23.zip: ultima construccion online.
+
+ESTADO REAL — NO CONFUNDIR CON PRODUCTO TERMINADO
+La base V3 local y su motor de juego deben conservarse sin alterar las reglas aprobadas.
+El proyecto online tiene salas, Worker/Durable Object, reloj global de 120 segundos, reconexion, control de turnos, idempotencia, privacidad parcial y validacion de estados/acciones.
+El adaptador cliente es una capa de transporte. Aun NO conecta todas las funciones originales del motor a un ejecutor autoritativo server-side.
+El anfitrion todavia interviene en la publicacion/produccion del estado. No hay aun una partida multi-dispositivo completa y validada.
+El bot tiene compuertas/autorizacion de relevo, pero NO un agente que calcule y ejecute legalmente todas las jugadas del motor original.
+No desplegar como version final ni borrar la instalacion existente.
+
+SIGUIENTE TRABAJO
+1. Extraer el motor de reglas de V3 a un modulo compartido sin cambiar reglas.
+2. Hacer que el Durable Object/servidor sea la autoridad unica: reparto, manos privadas por asiento, mesa, capturas, turno, puntaje y fin de ronda.
+3. Convertir las acciones originales (captura, montada, QUEDA, descarte, BURLA, etc.) en comandos validados por ese motor.
+4. Mantener BURLA como accion que no consume el turno, segun reglas aprobadas.
+5. Integrar el bot existente/estrategia inteligente al vencimiento del reloj global; al volver el jugador, devolverle control de forma segura.
+6. Probar partida completa con 2, 3 y 4 celulares, reconexion y privacidad antes de dar luz verde.
+
+ACUERDOS QUE NO DEBEN PEDIRSE OTRA VEZ
+- No alterar el motor/reglas ya aprobadas en V3.
+- Un solo reloj global de 120 segundos por turno, sincronizado desde servidor. Reconectar no reinicia el tiempo.
+- Al vencer el tiempo, bot asistente temporal; al regresar el humano recupera su puesto.
+- La BURLA no consume el turno.
+- Mantener reconexion a la misma sala/puesto y proteger manos privadas.
+- No reintroducir sorteo/moneda para decidir el inicio: el bot decide el inicio conforme al acuerdo vigente.
+- En modo 2 contra 2, puestos 1+3 contra 2+4; modo doble manejo según acuerdo anterior.
+- Entregar un ZIP limpio completo y respaldo; avisar para ir a la computadora solo cuando esté realmente listo para instalar/probar.
+
+REGLA DE COLABORACION
+No afirmar que hay partida online completa hasta probarla entre celulares. No inventar porcentajes ni contar mensajes de "continua". Retomar desde este respaldo y seguir programando sobre la base V3.

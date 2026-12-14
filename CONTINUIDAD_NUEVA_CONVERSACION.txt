@@ -1,0 +1,49 @@
+CASINO MAMAYOLA — CLAVE DE CONTINUIDAD
+
+Frase para iniciar la próxima conversación:
+“Mateo, CONTINÚA CASINO MAMAYOLA DESDE EL RESPALDO V29. Conserva el motor V3 y todos los acuerdos; revisa primero el estado real y sigue hasta completar la integración online, el bot autónomo y las pruebas entre celulares. No me pidas repetir reglas ni autorización para cada corrección.”
+
+No es una contraseña de cuenta ni una clave de seguridad. Es una frase de contexto para identificar el proyecto y el punto de continuidad.
+
+PUNTO DE PARTIDA
+- Respaldo base recibido del usuario: CASINO_MAMAYOLA_RESPALDO_TECNICO_V28(1).zip.
+- Este ZIP conserva íntegramente el contenido de B28 y agrega este documento de continuidad y una auditoría honesta.
+- No sustituye una versión instalable ni debe desplegarse en GitHub/Cloudflare como versión final.
+
+ACUERDOS QUE NO DEBEN PERDERSE
+- Juego Casino Mamayola / La Montada, variante piurana.
+- Motor local V3 aprobado: conservar reglas validadas y no reescribirlas por comodidad.
+- Inicio decidido por el bot; no moneda ni animación de sorteo.
+- Salas privadas con código y contraseña; 2, 3 o 4 jugadores.
+- 2 vs 2: puestos 1+3 contra 2+4; en doble manejo el usuario controla los puestos de su equipo según el acuerdo ya registrado.
+- Reloj global sincronizado de 120 segundos por turno.
+- Al vencer el tiempo/desconectarse, el bot debe asumir el puesto y terminar la jugada/turno; reconectar no reinicia el reloj ni quita al bot el control de la jugada ya iniciada.
+- BURLA modifica mesa/capturas pero conserva puesto, turno y deadline; la siguiente acción solo puede ocurrir después de persistir el nuevo estado.
+- Chat público y privado, reconexión, revancha/rotación y privacidad de manos.
+- No borrar instalación actual ni pedir crear otro Worker/Durable Object.
+- No declarar listo hasta probar partidas completas en celulares reales.
+
+ESTADO TÉCNICO AUDITADO EN ESTA ENTREGA
+- Se verificó la integridad del ZIP B28.
+- Sintaxis comprobada: worker/index.js, worker/engine-bridge.js, worker/mamayola-engine.js y public/online-engine-adapter.js.
+- 22 pruebas de worker ejecutadas en este entorno: 22 pasaron.
+- El módulo worker/mamayola-engine.js contiene creación/reparto de baraja, proyecciones públicas/privadas y acciones básicas leave-card y claim-soplada.
+- La función applyEngineAction aún rechaza acciones no implementadas. Capturas, montadas, QUEDA y el resto de reglas no están todas implementadas en el motor autoritativo.
+- El Worker todavía usa el flujo de confirmación/publicación de estado del anfitrión. No se certifica como servidor autoritativo completo.
+- No existe evidencia de una prueba real entre teléfonos en este respaldo.
+- El bot por timeout tiene compuertas/registro de acciones, pero no se certifica que ejecute toda la inteligencia V3 en el servidor.
+- La carpeta RESPALDO_REFERENCIAS de B28 no contiene el ZIP V3 original; el código fuente local está en public/index.html, pero debe recuperarse/incluirse la base V3 original si hace falta una comparación byte a byte.
+
+IMPORTANTE SOBRE EL NOMBRE V29
+Este archivo se llama V29 solo como respaldo de continuidad. No representa una nueva versión funcional ni una certificación de juego online terminado. Se evitó reemplazar public/index.html con una copia de trabajo que presentaba regresiones en la integración del adaptador/reloj.
+
+SIGUIENTE TRABAJO TÉCNICO (NO PREGUNTAR AL USUARIO POR CADA PASO)
+1. Continuar sobre el contenido B28 de este ZIP.
+2. Extraer las reglas puras de la V3 aprobada para todas las acciones: captura, montada, QUEDA, BURLA, descarte, aumentos, recogida de formación, puntaje y turnos; mantener tests de regresión.
+3. Mover el estado completo de la partida al Durable Object: baraja, manos, mesa, capturas, turno, ronda, historial y flags pendientes.
+4. El servidor crea/reparte una sola vez y valida cada acción por ID de carta; no aceptar snapshots del anfitrión como autoridad.
+5. Proyectar estado público + mano privada exclusiva a cada asiento.
+6. Ejecutar el bot V3 real en el servidor al vencer 120 s y mantener el control al reconectar hasta cerrar la jugada/turno asumido.
+7. Reintegrar adaptador y reloj en cliente sin perder la interfaz ni las funciones V3.
+8. Probar salas, 2/3/4 jugadores, equipos/doble manejo, BURLA, reconexión, privacidad, reloj y bot; después prueba real en varios teléfonos.
+9. Solo entonces crear ZIP final para GitHub/Cloudflare y dar instrucciones de despliegue.

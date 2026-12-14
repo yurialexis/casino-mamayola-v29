@@ -1,0 +1,16 @@
+AVANCE TECNICO V26 — PROYECCION PUBLICA Y MANOS PRIVADAS
+
+Se amplió worker/mamayola-engine.js con tres funciones puras:
+- projectPublicState(state): devuelve mesa, conteos de manos/capturas, turno y metadatos públicos; excluye mazo, manos completas y cartas capturadas.
+- projectPrivateState(state, seat): devuelve únicamente la mano del puesto solicitado.
+- projectForSeat(state, seat): empaqueta ambas vistas para un solo puesto.
+
+Se agregó worker/tests/check_mamayola_engine_privacy.js. Verifica que el estado público no incluya deck, hands ni captured, y que cada puesto reciba solo su propia mano. También verifica índices inválidos.
+
+Validación ejecutada:
+- node --check worker/mamayola-engine.js
+- node worker/tests/check_mamayola_engine_deal.js
+- node worker/tests/check_mamayola_engine_privacy.js
+Resultado: correcto.
+
+LIMITE IMPORTANTE: estas proyecciones todavía no sustituyen el protocolo actual de snapshots del anfitrión. El worker aún no aplica las acciones del juego ni crea el reparto online al iniciar la sala. Por eso esta versión no se debe instalar como juego online terminado.

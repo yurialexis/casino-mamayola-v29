@@ -1,0 +1,23 @@
+CASINO MAMAYOLA – AJUSTE 1: DEMO TUTORIAL + VERIFICACIÓN DE FORMACIONES
+
+BASE: CASINO_MAMAYOLA_CORRECCION_ERRORES_1_Y_2(3).zip
+
+CAMBIOS INCLUIDOS
+1. DEMO ahora es una partida de aprendizaje de 1 jugador humano contra el bot. Ya no controla dos manos y el bot sí juega.
+2. DEMO usa el reparto normal de dos jugadores: 5 cartas iniciales, cuatro tandas de 4 cartas y una tanda final de 5.
+3. Se añadió un guía visual: al elegir una carta ilumina cartas de mesa que pueden servir para llevada igual, suma o formación; explica BURla cuando hay una pareja igual disponible.
+4. Se añadió un resumen visible de los puntos: As 1, 10 de diamantes 2, 2 de espadas 1, mayoría de cartas 3 y mayoría de espadas 1. El 7 de espadas cuenta para mayoría, no como punto individual.
+5. El bot decide quién comienza. Se retiraron los controles de cara/sello y la moneda.
+6. En la ventana de verificación de una formación, no confirma quien la capturó. Si la formación pertenece a otro puesto, verifica su dueño; si quien captura recoge su propia formación, verifica el siguiente rival. Si verifica el bot, la confirmación es automática; si verifica el jugador humano, debe tocar para continuar.
+7. Se conserva la ventana compacta de cartas verticales y su apertura directa.
+
+ALCANCE
+Este ZIP atiende únicamente el DEMO tutorial y la verificación del video. No integra todavía el online real ni pretende resolver todos los ajustes de estabilidad de las modalidades; esos trabajos quedan para las siguientes etapas, como pidió el usuario.
+
+PRUEBAS REALIZADAS
+- Sintaxis JavaScript con Node.js para los archivos JS y el script embebido en index.html.
+- Prueba focalizada de verificación de propietario/oponente.
+- Prueba focalizada de DEMO: humano contra bot, reparto normal, panel de ayuda, guía de puntos y ausencia de moneda.
+- Integridad del ZIP y existencia del index.html de despliegue en la raíz.
+
+Pendiente de prueba manual en iPhone/Cloudflare para confirmar el comportamiento visual y las jugadas reales en pantalla.

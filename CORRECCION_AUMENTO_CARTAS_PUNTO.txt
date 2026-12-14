@@ -1,0 +1,19 @@
+CASINO PIURA – LA UNIÓN · SOCIEDAD PRIMATE
+Corrección puntual de aumento de formaciones
+
+- Se corrigió el bloqueo visual del botón Aumentar: ya no desactiva la acción cuando se selecciona un As, 2♠ u otra carta de punto.
+- Se eliminó la protección anterior que impedía incorporar el 10♦ a una formación o aumentar una formación que contenga esa carta, conforme a la última regla solicitada.
+- Se mantiene el límite de tres cartas por formación.
+- Se mantiene la protección de QUEDA: una formación declarada QUEDA no puede aumentarse.
+- Se conserva la exigencia de respaldo del nuevo valor. Ejemplo: 7 + As = 8 requiere conservar un 8 como respaldo.
+- Se mantiene el valor de puntuación individual de Ases, 10♦ y 2♠ al contar los puntos finales.
+- No se modificaron los valores de las cartas, el cálculo de puntuación ni las reglas de captura/QUEDA/BURLA.
+
+Pruebas ejecutadas:
+- As aumenta 7 a 8 con respaldo 8: PASS.
+- 2♠ aumenta 7 a 9 con respaldo 9: PASS.
+- 10♦ aumenta 4 a 14 con respaldo As: PASS.
+- Límite de tres cartas y bloqueo de QUEDA: PASS.
+- Captura respeta selección expresa: PASS.
+- Reglas de sumas, BURla, montar y QUEDA: PASS.
+- 49 pruebas del paquete pasaron; 7 pruebas heredadas fallaron por expectativas antiguas o problemas de sus propios tests (incluyen pruebas de Doble Manejo ya eliminado y pruebas que esperan recoger cartas no seleccionadas). No se afirma auditoría integral aprobada.

@@ -1,0 +1,16 @@
+name = "casino-mamayola-online"
+main = "worker/index.js"
+compatibility_date = "2026-12-13"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "ROOMS"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ROOMS"]

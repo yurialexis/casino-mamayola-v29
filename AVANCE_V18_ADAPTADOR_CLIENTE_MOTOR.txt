@@ -1,0 +1,21 @@
+CASINO MAMAYOLA ONLINE — V18
+Adaptador cliente para el puente del motor
+
+CAMBIO REAL
+- Se agregó public/online-engine-adapter.js.
+- El adaptador construye sobres de acción con actionId, actionName, seat, turnId y payload.
+- Rechaza localmente el envío si no hay conexión, si el dispositivo no tiene el turno o si el bot controla el puesto.
+- Recibe acciones, estados recuperados, replay y acuses del servidor y los expone como eventos Mamayola.
+- Mantiene una cola de acciones pendientes y permite reenviarlas; el servidor deduplica por actionId.
+- Se conectó el adaptador al WebSocket del lobby online.
+
+PRUEBAS
+- 5 pruebas nuevas del adaptador cliente aprobadas.
+- 13 archivos de prueba del Worker/puente ejecutados desde la raíz del proyecto; todos pasaron.
+- node --check aprobado para Worker, engine-bridge y adaptador cliente.
+
+LÍMITE IMPORTANTE
+Esta versión NO declara integrada la lógica del juego. El motor V3 todavía no invoca sendEngineAction desde capture/build/queda/leave-card/BURLA, ni aplica los eventos remotos al estado interno del motor. El estado autoritativo aún no se calcula en el servidor. No instalar como versión final ni anunciar partidas online funcionales.
+
+SIGUIENTE PASO
+Instrumentar las funciones originales del motor con un registro de comandos y un reductor determinista, empezando por las acciones de captura y descarte, sin alterar las reglas. Después extender a montadas, QUEDA, BURLA, bot y sincronización de manos privadas.

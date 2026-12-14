@@ -1,0 +1,21 @@
+CORRECCIÓN SOBRE EL ÚLTIMO ZIP: CASINO_MAMAYOLA_7_MAS_7_FORMACION_14_CORREGIDO
+
+1) Regla general de formación:
+- Se eliminó el bloqueo que impedía formar un valor mayor cuando la carta jugada y una carta seleccionada de la mesa tienen el mismo valor.
+- La regla aplica a cualquier pareja igual (2+2, 4+4, 7+7, etc.), no solo 7+7.
+- El jugador puede elegir formar la suma o hacer captura directa; la captura directa ya no bloquea automáticamente FORMAR.
+- Se mantienen la validación de la suma, la carta jugada, el respaldo válido y las reglas de QUEDA.
+
+2) Verificación visual de jugadas:
+- La jugada se muestra centrada en la mesa con cartas verticales completas y de proporciones tradicionales.
+- Ya no desaparece por temporizador.
+- El jugador toca la jugada para cerrarla y continuar.
+- La automatización del contrincante espera a que se confirme visualmente la jugada.
+
+Pruebas ejecutadas:
+- Sintaxis JavaScript: aprobada.
+- Pareja igual 2+2 -> 4 con respaldo: aprobada.
+- Pareja igual 4+4 -> 8 con respaldo: aprobada.
+- Pareja igual 7+7 -> 14 con As de respaldo: aprobada.
+- Combinaciones existentes, QUEDA, selección exacta y BURla: aprobadas en pruebas focalizadas.
+La prueba completa en iPhone aún debe realizarse.

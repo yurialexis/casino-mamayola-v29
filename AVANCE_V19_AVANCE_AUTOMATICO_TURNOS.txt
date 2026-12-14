@@ -1,0 +1,21 @@
+CASINO MAMAYOLA ONLINE — AVANCE V19
+===================================
+
+Cambio funcional implementado:
+- El Worker avanza automáticamente el reloj global al aceptar una acción humana.
+- El Worker también avanza al aceptar una acción del bot asistente.
+- El siguiente puesto se calcula en el servidor: (puesto actual + 1) módulo cantidad de jugadores.
+- El turno siguiente recibe un nuevo identificador y un plazo de 120 segundos.
+- El anfitrión ya no puede anunciar manualmente turnos posteriores para alterar la secuencia; solo puede iniciar el primer reloj.
+- El avance guarda el nuevo reloj en Durable Object Storage, programa la alarma y difunde el mismo reloj a todos.
+
+Validación ejecutada:
+- node --check worker/index.js: aprobado.
+- Revisión del flujo de acción humana: acción aceptada -> registro durable -> difusión -> ACK -> avance de reloj.
+- Revisión del flujo de bot: acción aceptada -> registro durable -> difusión -> ACK -> avance de reloj.
+
+LÍMITES IMPORTANTES:
+Esta entrega NO convierte todavía el motor de cartas en autoridad del servidor. El Worker sigue recibiendo acciones como mensajes y no calcula ni valida las reglas de Casino. El cliente todavía debe conectar sus funciones originales a MamayolaOnlineAdapter, y el bot debe producir una acción real del motor. Por tanto, no desplegar como versión final ni usar para partidas competitivas.
+
+Base preservada: código de juego V3 que está dentro de public/index.html. No se han cambiado sus reglas locales.
+Próximo paso: instrumentar cada acción real del motor y migrar la aplicación de la jugada a un estado autoritativo compartido, con información privada por puesto.

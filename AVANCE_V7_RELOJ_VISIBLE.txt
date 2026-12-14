@@ -1,0 +1,19 @@
+CASINO MAMAYOLA ONLINE — AVANCE V7
+
+Base conservada: CASINO_MAMAYOLA_DEMO_REVANCHA_COLORES_V3(3).
+
+Cambio de esta entrega:
+- Se añadió en el lobby online un indicador visible del reloj global del turno.
+- Todos los clientes reciben el mismo evento turn-clock enviado por el servidor y muestran el mismo puesto y cuenta regresiva calculada contra el deadline del servidor.
+- El indicador informa cuando vence el plazo y llega el evento de activación del bot asistente.
+- La reconexión sigue recibiendo el reloj actual; no reinicia ni extiende el deadline.
+
+Verificaciones ejecutadas:
+- node --check worker/index.js
+- node --check del script cliente online
+- check_turn_clock.js
+- check_reconnect_keeps_clock.js
+- check_reconnect_order.js
+
+Limitación importante:
+Esta versión aún no conecta el motor de cartas con el reloj ni ejecuta automáticamente las jugadas del bot asistente en una partida online. El evento turn-timeout avisa que el bot debe tomar el puesto, pero la ejecución real del bot y la sincronización autoritativa de cartas/capturas/puntos siguen pendientes. NO INSTALAR como versión final.

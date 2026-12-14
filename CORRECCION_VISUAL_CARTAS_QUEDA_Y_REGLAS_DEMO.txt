@@ -1,0 +1,22 @@
+CORRECCIÓN PUNTUAL — CARTAS VISIBLES EN FORMACIONES Y REGLAS EN DEMO
+Base de trabajo: CASINO_PIURA_LA_UNION_SOCIEDAD_PRIMATE_AUMENTO_CORREGIDO.zip
+
+1. Cartas de formaciones / QUEDA
+- La mesa ahora dibuja todas las cartas desde la lista canónica `cards` de cada formación.
+- Antes se dibujaban solo las cartas agrupadas en `groups`; al declarar QUEDA sobre una formación existente, la carta jugada se añadía a `cards` pero no siempre a `groups`, por lo que desaparecía visualmente hasta recoger la formación.
+- La corrección es de representación: no cambia las sumas, el respaldo, la captura, los turnos ni la inteligencia del bot.
+
+2. Visualización de jugadas
+- La visualización de la última captura/jugada permanece visible hasta la siguiente acción o el reinicio, en lugar de desaparecer automáticamente a los 1.25 segundos.
+- La mesa sigue mostrando permanentemente las cartas que integran las formaciones.
+
+3. Reglas del juego
+- Se añadió el botón “Ver reglas del juego” cuando se selecciona Demo.
+- Abre una ventana desplazable con seis apartados y ejemplos: inicio, reparto, capturas, formaciones, QUEDA/BURLA y puntuación.
+- No se cambió la lógica de juego para añadir esta ventana.
+
+Validaciones realizadas:
+- `node --check` sobre el JavaScript embebido.
+- Prueba de regresión `test_queda_cards_visible_and_demo_rules.js`.
+- Se ejecutó la suite heredada: 48 pruebas pasaron y 8 fallaron. Los fallos preexistentes/de compatibilidad de pruebas se conservan para revisión; no se declara aprobada la suite completa.
+- No se realizó una prueba interactiva completa en Safari/iPhone; debe verificarse en el dispositivo.

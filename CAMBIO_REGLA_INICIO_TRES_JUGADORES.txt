@@ -1,0 +1,6 @@
+CAMBIO PUNTUAL - INICIO DE PARTIDA
+
+1. En modalidad de 3 jugadores, la carta automática que se coloca boca arriba en la mesa no puede ser punto (As, 10 de oro ni 2 de espadas).
+2. Si la carta extraída es un punto, se devuelve al centro de la baraja y se extrae otra hasta obtener una carta sin punto.
+3. Los jugadores pueden iniciar su turno con cualquier carta de su mano, incluidos As, 10 de oro y 2 de espadas. Se elimina la restricción que impedía jugar un punto como primera carta.
+4. No se modifican reglas de captura, formaciones, QUEDA, BURla, puntuación, turnos ni inteligencia de bots.

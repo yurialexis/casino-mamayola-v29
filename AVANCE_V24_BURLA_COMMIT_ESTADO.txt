@@ -1,0 +1,26 @@
+CASINO MAMAYOLA ONLINE — AVANCE V24
+
+Corrección real: BURLA ahora pasa por el mismo ciclo de confirmación de estado que cualquier otra acción que modifica la mesa.
+
+Problema detectado en V23:
+- BURLA se registraba en el diario, pero no creaba pendingTurnCommit.
+- El cliente anfitrión no podía publicar un nuevo estado asociado a esa BURLA, porque el servidor solo aceptaba snapshots iniciales o snapshots que confirmaran una acción pendiente.
+- Se anunciaba que el turno se conservaba antes de que el nuevo estado de la mesa estuviera persistido.
+
+Corrección:
+- Las acciones humanas y del bot, incluida BURLA, crean pendingTurnCommit.
+- El anfitrión debe publicar y confirmar el estado nuevo antes de liberar la siguiente acción.
+- Si la acción consume el turno, el servidor avanza el reloj.
+- Si la acción es BURLA, el servidor conserva puesto, turnId y vencimiento existentes; no regala otros 120 segundos.
+- El evento turn-preserved se emite después de confirmar y persistir el nuevo estado.
+
+Pruebas:
+- Sintaxis del Worker, engine bridge y adaptador cliente.
+- Todas las pruebas de worker/tests.
+- Pruebas estáticas del tutor demo y del comportamiento QUEDA del motor base.
+- Resultado: todas las pruebas seleccionadas pasan.
+
+Límite importante:
+Esta corrección no convierte todavía al servidor en autoridad única del motor de cartas. El anfitrión sigue publicando el snapshot y ejecutando las reglas localmente. No desplegar como juego online final.
+
+Base preservada: Casino Mamayola V3 aprobada.

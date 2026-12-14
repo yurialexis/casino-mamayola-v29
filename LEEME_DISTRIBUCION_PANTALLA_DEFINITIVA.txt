@@ -1,0 +1,13 @@
+LA MONTADA - DISTRIBUCION VISUAL DEFINITIVA
+
+Base de trabajo: CASINO_LA_MONTADA_CORRECCIONES_SELECCION_BURLA_HORIZONTAL_REPARTO.zip
+
+1) Las cartas individuales vuelven a su orientacion vertical normal. No se giran ni se apaisan.
+2) En pantalla vertical (modalidades de 2 jugadores y Demo), la mano del contrincante o segunda mano aparece arriba, en un bloque de ancho completo, con las cartas en una sola fila. La mesa queda en el centro y la mano propia abajo con los botones.
+3) En Demo 1 vs 1, la segunda mano se ve boca arriba y se puede controlar cuando le toca su turno. En partidas normales, las cartas del rival permanecen boca abajo.
+4) En 2 contra 2, las cartas del compañero aparecen visibles en su bloque superior; las de los rivales permanecen ocultas.
+5) En Doble Manejo, el puesto 3 aparece como segunda mano superior, visible y seleccionable cuando le corresponde jugar. Las manos rivales permanecen ocultas.
+6) En partidas de 3 y 4 jugadores, al colocar el telefono en horizontal, los puestos se distribuyen en una franja superior, la mesa queda al centro y la mano/controles del usuario abajo. El diseño responde a la orientacion del dispositivo; en iPhone el usuario debe girar fisicamente el telefono si Safari no permite bloquear la orientacion.
+7) Se conserva el motor de jugadas y las correcciones previas de seleccion, Burla, Queda, As y reparto. El cambio de distribucion no modifica las reglas de captura o puntuacion.
+
+Validacion: sintaxis JavaScript comprobada y 53 pruebas automatizadas aprobadas. La disposicion visual final aun requiere prueba manual en el iPhone en vertical y horizontal.

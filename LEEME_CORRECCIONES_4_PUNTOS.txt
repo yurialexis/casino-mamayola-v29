@@ -1,0 +1,10 @@
+LA MONTADA - CORRECCIONES SOBRE LA VERSION ANTERIOR
+
+1) CAPTURA MANUAL: capture() respeta las cartas seleccionadas expresamente; no recoge automaticamente grupos adicionales que el jugador no eligio.
+2) BURla: requiere seleccionar expresamente las dos cartas iguales que corresponden a la captura olvidada.
+3) VISUAL: cartas individuales verticales, como la referencia del usuario. El bloque superior ocupa todo el ancho y muestra las cartas en una sola fila; mesa al centro; mano y botones abajo. En 3 y 4 jugadores, el diseño se adapta al telefono en horizontal.
+4) REPARTO: se conserva la correccion de avance de tandas del Demo 1 contra 1.
+
+No se reconstruyo el juego. Se trabajo sobre la version anterior y se conservaron las funciones y reglas existentes.
+
+Validacion automatizada: 53 pruebas aprobadas y sintaxis JavaScript comprobada. Falta prueba visual y funcional manual en iPhone.

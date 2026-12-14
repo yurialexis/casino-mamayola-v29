@@ -1,0 +1,20 @@
+CASINO MAMAYOLA ONLINE - AVANCE V6
+
+Base conservada: CASINO_MAMAYOLA_DEMO_REVANCHA_COLORES_V3(3).zip
+
+Corrección solicitada del temporizador:
+- Solo hay un reloj activo por sala, para el jugador cuyo turno está en curso.
+- Cada turno real tiene hasta 120 segundos; todos los celulares reciben el mismo plazo del servidor.
+- Cuando empieza el siguiente turno, se crea un plazo nuevo para ese jugador.
+- Reconectarse NO reinicia, duplica ni amplía el tiempo restante.
+- Si el plazo ya venció y el bot tomó esa jugada, el bot la termina; el jugador recupera el control en su siguiente turno.
+
+Comprobaciones ejecutadas:
+- node --check worker/index.js
+- worker/tests/check_reconnect_order.js
+- worker/tests/check_turn_clock.js
+- worker/tests/check_reconnect_keeps_clock.js
+
+Todas las comprobaciones anteriores pasaron.
+
+IMPORTANTE: este es un paquete de construcción. El temporizador de servidor y la señal de relevo están implementados, pero todavía falta conectar el motor de cartas para que cada cambio real de turno inicie el reloj y el bot inteligente ejecute una jugada real. No instalar como versión final.

@@ -1,0 +1,18 @@
+CASINO MAMAYOLA – PIURA – LA UNIÓN – LOS HERMANOS PRIMATE
+Corrección sobre CASINO_MAMAYOLA_PAREJAS_IGUALES_Y_JUGADA_VERIFICABLE.zip
+
+ERROR 1 – VERIFICACIÓN POR QUIEN PIERDE LA FORMACIÓN
+- Cuando se captura una formación, el puesto propietario de esa formación queda asignado como verificador.
+- Si ese puesto es humano (incluidos los dos puestos de Demo), la ventana indica qué puesto debe verificar y espera su toque.
+- Si el propietario es un bot, el bot verifica automáticamente; el jugador que capturó no puede saltarse esa verificación tocando la ventana.
+- Las capturas de cartas sueltas también indican al puesto rival como verificador según la modalidad.
+
+ERROR 2 – APERTURA Y TAMAÑO DE LA VENTANA
+- Se eliminó el efecto de escala/desplazamiento que provocaba el salto visual al abrir.
+- La ventana aparece directamente en el centro.
+- Las cartas pasan a 32 x 47 px, verticales, completas, con valores y palos legibles y distribución en filas.
+- Se conserva la explicación de la jugada y la carta utilizada.
+
+No se cambió la lógica de formación, captura, reparto, puntuación ni estrategia del bot.
+Pruebas focalizadas: sintaxis JS, ownership de verificación, bloqueo de toque del capturador en verificación de bot, tamaño/animación compacta y controles móviles.
+Pendiente: prueba completa en el iPhone y en las modalidades reales.

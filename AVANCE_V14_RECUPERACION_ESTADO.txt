@@ -1,0 +1,19 @@
+CASINO MAMAYOLA ONLINE — V14
+
+Cambio de esta entrega:
+- El servidor rechaza snapshots del anfitrión si la revisión esperada ya quedó atrás; evita que un estado atrasado sobrescriba uno más reciente.
+- Al reconectarse durante una partida, el jugador recibe el estado público vigente y únicamente los datos privados de su propio puesto.
+- El mismo filtrado por puesto se aplica al incorporarse a una sala que ya está en juego.
+- Se añadió una comprobación automatizada de las guardas de revisión y recuperación privada.
+
+Pruebas ejecutadas:
+- node --check worker/index.js
+- node --check worker/engine-bridge.js
+- node worker/tests/check_state_recovery_revision.js
+- node worker/tests/check_reconnect_order.js
+- node worker/tests/check_reconnect_keeps_clock.js
+- node worker/tests/check_online_privacy_and_idempotency.js
+- node worker/tests/check_turn_sequence_guard.js
+
+Límite importante:
+Esta entrega mejora el transporte y la recuperación del estado, pero todavía no integra las funciones originales del motor como autoridad del servidor. El host aún publica el snapshot; no se debe anunciar como multijugador terminado ni instalar como paquete final.

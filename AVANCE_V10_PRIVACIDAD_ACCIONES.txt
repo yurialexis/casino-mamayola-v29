@@ -1,0 +1,14 @@
+CASINO MAMAYOLA ONLINE — V10
+Base: CASINO_MAMAYOLA_DEMO_REVANCHA_COLORES_V3(3).zip
+
+Cambios comprobables en esta entrega:
+- Las acciones online requieren un identificador único y se deduplican para evitar retransmisiones repetidas por reconexiones/reintentos.
+- Cada acción conserva el identificador del turno al que pertenece.
+- El protocolo de estado separa estado público de datos privados por puesto; cada participante recibe únicamente el estado privado correspondiente a su asiento.
+- Se limita el tamaño del estado enviado.
+- Se mantienen los controles del reloj global de 120 segundos y la reconexión sin reinicio.
+
+Pruebas locales: sintaxis Worker y seis scripts de comprobación en worker/tests.
+
+LIMITACIONES IMPORTANTES:
+Esta entrega sigue siendo de construcción. El motor de cartas de V3 todavía no está conectado al protocolo online. El bot no ejecuta todavía jugadas reales al vencer el reloj. El estado del juego sigue siendo publicado por el cliente anfitrión; esta versión no debe usarse para partidas competitivas ni instalarse como versión final.

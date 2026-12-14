@@ -1,0 +1,19 @@
+CASINO MAMAYOLA ONLINE — V15
+
+Base conservada: CASINO_MAMAYOLA_DEMO_REVANCHA_COLORES_V3(3).zip
+
+CAMBIO REAL DE ESTA ENTREGA
+- El Worker guarda un diario durable de las últimas 200 acciones aceptadas.
+- Cada acción conserva actionNo, actionId, turno y puesto.
+- Al reconectarse durante una partida, el servidor envía el tramo de diario disponible (action-replay), además del estado público y el privado del puesto.
+- Se amplió la ventana de deduplicación a 200 identificadores.
+
+PRUEBAS
+- Sintaxis de worker/index.js aprobada con node --check.
+- Todas las pruebas de worker/tests/*.js ejecutadas desde la raíz del proyecto.
+- Incluye 5 comprobaciones nuevas del diario de acciones.
+
+LIMITACIÓN IMPORTANTE — NO ES VERSIÓN PARA INSTALAR
+El motor de cartas todavía no está conectado al protocolo online. El cliente aún no consume action-replay para reconstruir el motor, y el Worker todavía retransmite acciones aceptadas en vez de ejecutar y validar las reglas de La Montada en autoridad única. El bot tampoco ejecuta todavía las jugadas reales al vencer el reloj. Esta entrega es un avance de recuperación/transporte, no una partida online completa.
+
+No desplegar como versión final ni reemplazar el proyecto actual.

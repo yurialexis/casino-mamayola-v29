@@ -1,0 +1,28 @@
+CASINO MAMAYOLA ONLINE — V22
+Fecha: 13-12-2026
+
+CAMBIO REAL
+Se eliminó el avance inmediato del reloj después de aceptar una acción humana o del bot. Ahora la acción queda pendiente de aplicación al estado compartido.
+
+FLUJO NUEVO
+1. El servidor acepta y registra la acción, con ID idempotente y turno.
+2. El servidor anuncia turn-awaiting-state y bloquea otra acción consumidora para ese turno.
+3. El anfitrión/controlador debe aplicar la acción al motor y publicar el nuevo estado público y las manos privadas por puesto.
+4. El servidor confirma la publicación con game-state-ack y aumenta la revisión.
+5. El controlador envía commit-action con actionNo, turnId y stateRevision exactos.
+6. Solo entonces el servidor avanza el reloj al siguiente puesto y asigna sus 120 segundos.
+
+BURLA
+claim-soplada se registra como acción no consumidora, conserva el mismo turno y reloj y no abre un commit de avance. El jugador puede realizar luego su jugada principal.
+
+SEGURIDAD
+- Solo el host/controlador puede confirmar la aplicación del motor.
+- La confirmación debe coincidir con la acción y el turno pendientes.
+- La revisión debe coincidir con el estado más reciente guardado por el servidor y ser estrictamente posterior a la revisión existente al aceptar la acción.
+- Mientras exista una acción consumidora pendiente, no se acepta otra acción consumidora ni una acción del bot.
+
+PRUEBAS
+Se ejecutaron todos los scripts de worker/tests. Pasaron las comprobaciones de diario, reintento idempotente, compuerta de bot, BURLA, adaptador, reloj global, privacidad, reconexión, recuperación, secuencia y puente de validación.
+
+LÍMITE HONESTO
+Esta V22 mejora el protocolo de confirmación entre acción y estado, pero NO integra todavía las funciones reales del motor de cartas en un ejecutor autoritativo del servidor. Tampoco se ha probado una partida completa entre teléfonos. No desplegar todavía.

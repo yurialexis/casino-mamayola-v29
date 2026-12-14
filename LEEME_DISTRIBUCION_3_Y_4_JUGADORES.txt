@@ -1,0 +1,15 @@
+LA MONTADA - AJUSTE DE DISTRIBUCION VISUAL
+
+Base: CASINO_LA_MONTADA_LAYOUT_REFERENCIA_FINAL.zip
+
+Cambios de esta version:
+- Se restauraron las cartas a orientacion vertical (no apaisadas).
+- En partidas de 3 y 4 jugadores, el layout horizontal distribuye puestos alrededor de la mesa: jugador 1 arriba, puestos laterales y mano propia abajo.
+- En 3 jugadores se oculta el cuarto puesto y el tercer puesto queda al lateral; es el mismo esquema de 4 con un espacio menos.
+- Las cartas ocultas laterales mantienen dimensiones grandes; la mano propia conserva cartas verticales.
+- El modo de 2 jugadores y los modos demo/doble manejo conservan sus reglas y flujo existentes.
+
+Nota: en iPhone el navegador puede requerir girar manualmente el dispositivo; una pagina web no siempre puede forzar la orientacion de Safari.
+
+Verificacion: sintaxis JavaScript valida; todas las pruebas test_*.js incluidas pasaron.
+La prueba visual y tactil final debe realizarse en el dispositivo.

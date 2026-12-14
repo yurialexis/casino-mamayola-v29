@@ -1,0 +1,9 @@
+CASINO PIURA – LA UNIÓN · SOCIEDAD PRIMATE
+
+Corrección de prueba:
+- Recoger una formación pendiente ya no recoge automáticamente cartas sueltas no seleccionadas.
+- Una captura de cartas sueltas ya no incorpora automáticamente formaciones del mismo valor.
+- El rótulo de la construcción en mesa se muestra como “Formación”.
+- Se conserva la apariencia clásica de naipes existente y la identidad Casino Piura – La Unión · Sociedad Primate.
+
+El resto de la lógica y modalidades se conserva sin cambios en esta corrección puntual.
