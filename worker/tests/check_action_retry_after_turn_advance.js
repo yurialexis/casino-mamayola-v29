@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const src=fs.readFileSync(new URL('../index.js',import.meta.url),'utf8');
+const actionBlock=src.slice(src.indexOf('} else if (msg.type==="action")'),src.indexOf('} else if (msg.type==="bot-action")'));
+const botBlock=src.slice(src.indexOf('} else if (msg.type==="bot-action")'),src.indexOf('} else if (msg.type==="turn-clock")'));
+assert.ok(actionBlock.indexOf('const prior=') < actionBlock.indexOf('validateEngineAction'), 'human retry must be acknowledged before checking the now-expired turn');
+assert.ok(botBlock.indexOf('const prior=') < botBlock.indexOf('validateBotAction'), 'bot retry must be acknowledged before re-validating the turn');
+assert.match(actionBlock,/prior\.seat!==member\.seat/);
+assert.match(botBlock,/prior\.source!=="assistant-bot"/);
+assert.match(actionBlock,/duplicate:true,actionNo:prior\.actionNo/);
+assert.match(botBlock,/duplicate:true,actionNo:prior\.actionNo/);
+console.log('Reintento idempotente tras avanzar el turno: 6 comprobaciones aprobadas.');

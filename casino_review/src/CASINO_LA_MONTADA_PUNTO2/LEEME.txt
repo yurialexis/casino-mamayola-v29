@@ -1,0 +1,538 @@
+CASINO · LA MONTADA · B1.5.4
+=============================
+
+Base: B1.5.3. Esta entrega conserva el proyecto y su interfaz y modifica únicamente el flujo de las formaciones pendientes del jugador.
+
+CAMBIO PRINCIPAL
+- Una formación propia pendiente ya no bloquea todas las jugadas.
+- Mientras esté pendiente, el jugador puede responder a la mesa mediante una captura válida, crear otra montada/QUEDA o aumentar una montada, si cumple las reglas y conserva el respaldo requerido.
+- Se mantiene bloqueada la acción de descartar una carta sin responder a la mesa.
+- Se agrega el botón separado “Recoger formación” para recoger una formación pendiente cuando el jugador decida hacerlo.
+- La carta de respaldo queda reservada y no puede usarse en otra jugada mientras respalda esa formación.
+- Si se aumenta la propia formación pendiente, el respaldo se reasigna al nuevo valor y no se consume accidentalmente el respaldo anterior.
+
+PRUEBAS LOCALES
+- test_rules.js: 5 casos de suma/montada.
+- test_pending_build.js: 7 comprobaciones de flujo de formación pendiente.
+- JavaScript: comprobación de sintaxis con Node.
+
+ALCANCE
+Esta versión debe probarse en Safari con partidas reales. Las pruebas locales no equivalen a validar una partida completa ni todos los casos posibles. Los modos de 3 y 4 jugadores siguen fuera del alcance de esta beta.
+
+
+B1.5.5 · AJUSTES SOLICITADOS
+----------------------------
+- El marcador final ahora muestra el TOTAL real y el desglose por categoría:
+  ases (1 c/u), 10♦ (2), 2♠ (1), 7♠ (1), mayoría de cartas (+3),
+  mayoría de espadas (+1).
+- Se corrige el refresco del marcador al terminar: antes el resultado final
+  calculaba los bonos para decidir el ganador, pero el render volvía a mostrar
+  solo los puntos de cartas especiales. Por eso podía decir "Ganaste" y mostrar
+  4-4. El marcador final ahora presenta los totales completos.
+- El bot usa el mismo motor de montadas para crear formaciones respaldadas y
+  aumentar formaciones rivales que no estén bloqueadas por punto.
+- El turno automático del bot espera 1.6 segundos para que se pueda ver la jugada.
+
+Pruebas locales adicionales:
+- Desglose de puntuación y bonos por mayoría.
+- Empates en mayoría no otorgan el bono.
+- Comprobación de que el bot usa la lógica compartida de montadas y el retardo.
+- Se repitieron las pruebas previas de reglas y formaciones pendientes.
+
+Nota: las pruebas locales no sustituyen la validación de una partida completa
+en Safari. La inteligencia del bot sigue siendo heurística y puede requerir
+ajustes con tus próximas partidas.
+
+
+B1.5.6 · CAPTURA RECÍPROCA DE MONTADAS
+--------------------------------------
+- Se mantiene la captura de una montada rival usando una carta de la mano
+  cuyo valor coincide exactamente con el valor anunciado de la formación.
+- El dueño conserva en su mano su carta de respaldo; al capturar se recogen
+  la carta jugada y todas las cartas que integran la montada.
+- El bot conserva la regla recíproca para capturar montadas del jugador.
+- Mejora visual de selección: al tocar una montada queda resaltada y el botón
+  cambia a "Quitar montada"; el mensaje indica qué valor se necesita.
+- No se cambió la lógica de puntos, reparto, sumas, montadas pendientes ni
+  distribución general de la pantalla.
+
+Pruebas locales:
+- Pruebas previas de reglas (5), formaciones pendientes (7), puntuación/bot (3).
+- Nueva prueba funcional: una Q captura una montada rival de 12 compuesta
+  por 8+4; la carta de respaldo del rival permanece en su mano.
+- Comprobación de captura recíproca por parte del bot.
+- Comprobación de resaltado visible de la montada seleccionada.
+- Sintaxis JavaScript correcta.
+
+Nota: la prueba funcional confirma la lógica de captura y la conservación del
+respaldo. La interacción táctil final debe validarse en Safari durante la partida.
+
+
+B1.5.7 · AUMENTO SOBRE MONTADA RIVAL Y MARCADORES VISUALES
+----------------------------------------------------------
+- Se corrigió el aumento de una montada rival: si el rival tiene 9 y el jugador
+  agrega un 5, puede convertirla en 14 siempre que conserve una carta de respaldo
+  para 14 (el As sirve como 14).
+- La formación aumentada cambia de dueño y de turno pendiente al jugador que
+  la aumentó. El respaldo anterior del rival permanece en la mano del rival;
+  no se consume ni se transfiere.
+- La carta agregada queda registrada en los grupos visibles de la montada.
+  Esto corrige el video: la suma cambiaba a 14 pero la tarjeta seguía mostrando
+  solo los componentes anteriores, y el mensaje continuaba pidiendo un 9.
+- El mensaje de pantalla ahora explica el aumento posible y el botón muestra
+  el valor resultante (por ejemplo, "Aumentar a 14").
+- Marcadores visuales en las cartas:
+  * 2♠: borde dorado y etiqueta "PATITO · 1 PT".
+  * 10♦: borde morado distinto y etiqueta "2 PUNTOS".
+  * Todos los Ases: borde dorado y etiqueta "AS · PUNTO".
+  * Las demás espadas: borde azul y etiqueta "ESPADA", indicando que cuentan
+    para la mayoría de espadas.
+  * Las montadas de valor 14 también se distinguen en dorado.
+- No se cambió la distribución general de pantalla, el reparto, la puntuación,
+  ni las reglas de captura anteriores.
+
+Pruebas locales:
+- Se repitieron las pruebas previas de sumas, montadas pendientes, marcador,
+  captura recíproca de montadas y captura del bot.
+- Nueva prueba funcional: agregar 5 a la montada rival de 9 para formar 14,
+  conservar As como respaldo, transferir correctamente la propiedad y dejar
+  intacta la carta de respaldo original del rival.
+- Comprobación de etiquetas y clases visuales para las cartas puntuables.
+- Sintaxis JavaScript validada.
+- La prueba final en Safari queda pendiente.
+
+
+B1.5.8 · CORRECCIÓN PARA RECOGER MONTADA DE 14 CON AS
+------------------------------------------------------
+Error observado en el video:
+- El jugador tenía una montada propia de 14, respaldada por A♦.
+- Al seleccionar la montada y el As, el juego no permitía recogerla.
+- La causa era doble: el As internamente vale 1 y la captura comparaba solo
+  c.v === build.v; además, la validación de carta reservada bloqueaba el As
+  incluso cuando era el respaldo de esa misma montada.
+
+Corrección:
+- Para recoger una montada de 14, ahora un As cuenta como 14 además de 1.
+- Se permite usar la carta de respaldo reservada cuando se selecciona
+  precisamente la montada a la que pertenece.
+- La carta reservada sigue bloqueada para cualquier otra jugada mientras
+  respalde esa formación.
+- El botón "Quitar montada" se habilita para ese As y esa montada específica.
+- El bot también reconoce el As como carta 14 al capturar una montada humana.
+- El mensaje indica expresamente que el As sirve para recoger una montada 14.
+
+Pruebas:
+- Prueba funcional: As reservado recoge su propia montada de 14; se retiran
+  la montada y el As pasa a las cartas capturadas.
+- Prueba de interfaz: botón habilitado para el respaldo de esa misma montada.
+- Prueba del bot: reconoce As como 14 para capturar montada.
+- Pruebas de reglas, montadas pendientes, marcador/bot, captura recíproca y
+  aumento de montada rival repetidas correctamente.
+- Validación de sintaxis JavaScript.
+- La prueba final táctil en Safari queda pendiente.
+
+
+B1.5.9 · QUEDA SOBRE MONTADA PROPIA CON DOS CARTAS IGUALES
+----------------------------------------------------------
+Error observado en video:
+- Había una montada propia de 10 respaldada por un 10.
+- El jugador conservaba un segundo 10 y quería agregarlo a esa montada
+  manteniendo el primer 10 como respaldo.
+- La validación ignoraba el respaldo que ya estaba reservado para esa misma
+  montada y exigía una tercera carta de valor 10.
+
+Corrección:
+- Al declarar QUEDA sobre una montada propia, si su carta de respaldo vigente
+  sigue en la mano, se conserva como respaldo.
+- La segunda carta de 10 se agrega a la montada de 10.
+- No se exige una tercera carta igual.
+- La montada sigue valiendo 10; no se convierte en 20, porque esta acción es
+  QUEDA sobre el mismo valor y no AUMENTAR.
+- El respaldo continúa reservado y protegido; no puede utilizarse en otra jugada.
+- Se actualiza el historial y el mensaje para mostrar qué 10 se agregó y cuál
+  permanece como respaldo.
+- Si la montada es del rival, no se reutiliza el respaldo rival como respaldo
+  propio: sigue siendo necesario conservar una carta propia válida.
+
+Pruebas:
+- Prueba funcional específica con dos 10: agrega uno a la montada propia de 10
+  y conserva el otro como respaldo, sin pedir un tercero.
+- Pruebas previas de reglas, montadas pendientes, marcador/bot, captura
+  recíproca, aumento rival y captura de 14 con As repetidas correctamente.
+- Sintaxis JavaScript validada.
+- La prueba táctil final en Safari queda pendiente.
+
+
+B1.5.10 · ACTA FINAL VISUAL DE CARTAS Y PUNTOS POR JUGADOR
+----------------------------------------------------------
+Solicitud:
+- Al terminar la partida, mostrar en la mesa final las cartas capturadas por
+  ambos jugadores, separadas en dos mitades para revisión y transparencia.
+- Ordenar las cartas por categoría de puntuación y mostrar el total de puntos.
+
+Implementación:
+- La sección "Cartas capturadas" cambia a "ACTA FINAL · CARTAS CAPTURADAS Y PUNTOS"
+  únicamente cuando la partida termina.
+- Se muestran dos columnas/mitades: TÚ y CONTRINCANTE.
+- Se dibuja cada carta capturada con su palo y valor, conservando los marcadores
+  visuales de puntos ya existentes.
+- Orden de categorías:
+  1. 10 de oro (10♦): 2 puntos por carta.
+  2. Ases: 1 punto por carta.
+  3. 2 de espadas (patito): 1 punto.
+  4. 7 de espadas: 1 punto.
+  5. Otras espadas: cuentan para mayoría de espadas.
+  6. Demás cartas.
+- Cada mitad muestra cartas capturadas, cantidad de cartas, cantidad de espadas,
+  puntos directos, bono por mayoría de cartas (+3), bono por mayoría de espadas
+  (+1) y total final.
+- Los puntos se calculan usando la función de puntuación existente; no se cambian
+  los valores ni la lógica de quién gana.
+- Durante la partida sigue mostrándose el resumen compacto anterior. El acta
+  detallada aparece solo al finalizar.
+
+Pruebas:
+- Prueba de acta final con seis cartas variadas: confirma que todas aparecen
+  agrupadas y que se muestran las categorías y desglose de puntos.
+- Se repitieron pruebas previas de reglas, montadas, capturas, aumento rival,
+  As como 14, QUEDA con dos cartas iguales y marcador/bot: todas pasan.
+- Sintaxis JavaScript validada.
+- Prueba visual/táctil final en Safari queda pendiente.
+
+
+B1.5.11 · CORRECCIÓN GENERAL: AÑADIR OTRO GRUPO A UNA MONTADA EXISTENTE
+------------------------------------------------------------------------
+Problema observado en la grabación:
+- Ya había una montada propia de 12 (2 + 10), respaldada por una Q.
+- En la mesa había un 3 y el jugador tenía un 9 y una Q.
+- Al intentar montar 9 + 3 = 12, el sistema rechazaba la jugada porque la Q
+  ya estaba reservada por la montada de 12 existente.
+
+Corrección:
+- La validación de montadas ahora reconoce una construcción propia pendiente
+  del mismo valor y permite reutilizar su mismo respaldo vigente.
+- El nuevo grupo que forma ese mismo valor se agrega a la construcción existente:
+  no se crea una segunda montada que duplique la reserva.
+- En el ejemplo, 9 + 3 se agrega a la montada 12 que ya contenía 2 + 10;
+  la Q continúa como único respaldo del conjunto de 12.
+- Se aplica la misma regla al jugador y al bot, usando la función común
+  findBuildTarget; no es un arreglo limitado a 9 + 3 ni exclusivamente a 12.
+- No se permite reutilizar un respaldo para valores distintos ni consumirlo dos veces.
+- Las cartas no seleccionadas de la mesa no se incorporan a la suma.
+
+Pruebas ejecutadas:
+- Nueva prueba específica reproduce montada 12 existente con Q reservada y
+  permite añadir 9 + 3, manteniendo un solo conjunto, dos grupos internos y
+  la misma Q como respaldo.
+- Todas las pruebas existentes del paquete pasan: reglas de suma, montadas,
+  reservas, captura de formaciones, aumento rival, As=14, QUEDA, marcador,
+  bot e historial/acta final.
+- Sintaxis JavaScript validada con Node.
+- Prueba visual/táctil en Safari aún requiere confirmación del usuario.
+
+
+B1.5.12 · SOPLADA VISIBLE Y CONTINUIDAD DEL TURNO DEL BOT
+---------------------------------------------------------
+Error observado:
+- El jugador deja una carta igual a otra de la mesa sin recogerla.
+- El bot reclama ambas cartas por soplada.
+- Si el jugador ya no tiene cartas y el bot aún conserva una, la aplicación
+  devolvía el turno al jugador sin cartas y quedaba bloqueada.
+- El mensaje de soplada podía ser reemplazado inmediatamente por el mensaje
+  de la siguiente acción del bot.
+
+Corrección:
+- La soplada se registra como "¡JUGADA ROBADA!" en el historial.
+- Se muestra un aviso destacado y persistente:
+  "¡JUGADA ROBADA! El contrincante te sopló [cartas]..."
+- El bot recoge las cartas omitidas y continúa su propio turno; la reclamación
+  no consume la jugada que le corresponde.
+- Si el jugador ya no tiene cartas y el bot sí, el bot conserva el turno y
+  continúa jugando automáticamente con la pausa normal.
+- Si ambos jugadores terminan sus manos, se avanza a la siguiente tanda o
+  se finaliza según el estado del mazo.
+- El aviso se limpia al iniciar una nueva partida.
+- Se conserva la selección de cartas ocultas del contrincante y el resto de
+  las funciones existentes.
+
+Pruebas:
+- Simulación de soplada con dos cartas iguales: el bot las reclama, registra
+  "JUGADA ROBADA", juega su última carta y avanza correctamente.
+- Pruebas previas de reglas, montadas pendientes, marcador/bot, captura de
+  montadas, aumento rival, As como 14, QUEDA con dos cartas iguales y acta
+  final: todas pasan.
+- Sintaxis JavaScript validada.
+- Prueba visual/táctil final en Safari queda pendiente.
+
+
+B1.5.13 · CAPTURA POR IGUALDAD Y CONTINUACIÓN DE MONTADAS
+---------------------------------------------------------
+Correcciones realizadas sobre B1.5.12:
+1. Si se toca una carta suelta de la mesa y el jugador tiene en la mano
+   una carta del mismo valor, el sistema selecciona automáticamente esa
+   carta de la mano (si había otra seleccionada, la sustituye) y muestra
+   el aviso "Igualdad detectada". Así se evita intentar capturar una Reina
+   de la mesa con un 7 cuando también se tiene una Reina en la mano.
+2. Se elimina la condición que limitaba la ampliación de una montada propia
+   del mismo valor a su turno inicial pendiente. El respaldo válido sigue
+   siendo obligatorio y no se consume dos veces.
+3. No se altera el reparto, la puntuación, el historial, la soplada,
+   el sorteo ni el diseño general.
+
+Pruebas:
+- JavaScript pasa node --check.
+- Prueba dirigida: tocar Q♣ en mesa auto-selecciona Q♦ de la mano y muestra
+  indicación de igualdad.
+- Prueba de regresión: la ampliación de montada propia no depende del
+  estado pendingOwner.
+- Suite anterior B1.5.12: reglas de sumas, montadas pendientes, captura de
+  montadas, aumento de montada rival, As=14, QUEDA, puntuación, auditoría
+  final y soplada: todas pasan.
+- Pendiente: validación táctil final en Safari con partida real.
+
+
+B1.5.14 · CORRECCIÓN DEFINITIVA DE PUNTUACIÓN
+---------------------------------------------
+Reglas aplicadas según la aclaración del usuario:
+- Cada As capturado: 1 punto.
+- 10 de oro (10♦): 2 puntos.
+- 2 de espadas (2♠): 1 punto.
+- Mayor cantidad de cartas: 3 puntos.
+- Mayor cantidad de espadas: 1 punto.
+- 7 de espadas (7♠): 0 puntos individuales. Sí cuenta como espada
+  para comparar la mayoría de espadas.
+- En empate de cantidad de cartas o de espadas no se entrega el bono.
+
+Cambios en la pantalla de acta final:
+- Se elimina la categoría "7 de espadas · 1 punto".
+- El 7♠ se agrupa con las demás espadas para la mayoría.
+- La carta 7♠ deja de mostrar etiqueta "1 PT" y muestra "ESP".
+- El total, el desglose, el marcador y el ganador usan el mismo scoreBreakdown,
+  evitando que el acta y el resultado final calculen puntajes diferentes.
+
+Pruebas:
+- Escenario equivalente al ejemplo del usuario: 4 Ases + 2♠ = 5 puntos
+  directos; 7♠ aporta cero; si pierde mayoría de cartas y espadas no recibe
+  esos bonos.
+- Escenario de control: 10♦ + As + 2♠ + mayoría de cartas + mayoría de espadas
+  = 8 puntos.
+- Pruebas anteriores de reglas, montadas, captura, As=14, QUEDA, soplada,
+  bot, auditoría y selección por igualdad: pasan.
+- Sintaxis JavaScript validada con node --check.
+- Prueba visual final en Safari pendiente.
+
+
+B1.5.15 · SOPLADA, CAPTURA DE MONTADA + CARTA SUELTA Y VISUAL DEL BOT
+----------------------------------------------------------------------
+Construida directamente sobre B1.5.14. No se cambió el nombre CASINO · La Montada.
+
+Correcciones:
+1. Si un jugador forma una montada (ej. 8+2=10) y queda una carta suelta
+   del mismo valor (ej. 10♠), el rival puede capturar la montada Y esa carta
+   suelta usando una carta 10 de su mano. La carta igual no se regala:
+   es obligatorio tener el valor anunciado en mano.
+2. La captura humana de una montada también recoge las cartas sueltas
+   de mesa del mismo valor, si se usa la carta de valor correspondiente.
+3. La soplada por igualdad olvidada sigue siendo distinta: no exige una
+   carta igual en la mano. Se agregó el botón BURla cuando el bot deja una
+   pareja igual sin recoger; el jugador puede reclamarla en su turno.
+4. Si el jugador no reclama esa pareja, el bot puede recuperarla cuando
+   vuelva a jugar, manteniendo la regla de atención de la mesa.
+5. Se quitó la etiqueta "Quitar montada"; al seleccionar una formación,
+   la acción aparece como "Llevar formación".
+6. Los controles ahora están en una banda horizontal desplazable, con
+   botones anchos estilo teclas de piano para pantalla móvil.
+7. Cada acción del bot muestra temporalmente las cartas que utilizó y
+   capturó. Al capturar una montada 10 con una carta 10 y recoger un 10
+   suelto, ambos dieces aparecen juntos en la revelación.
+
+Pruebas:
+- node --check: correcto.
+- 16 pruebas automatizadas heredadas y nuevas: todas pasan.
+- Incluye captura de montada + carta suelta igual, soplada manual,
+  recuperación de pareja no reclamada, revelación visual y controles.
+- Prueba táctil final en Safari pendiente.
+
+
+B1.5.16 · AJUSTE DE ETIQUETA DE ACCIÓN
+-------------------------------------
+Construida directamente sobre B1.5.15.
+- Se conserva la acción funcional de capturar/quitar una montada rival.
+- Se restaura el texto "Quitar montada" cuando se selecciona una formación
+  rival. Requiere tener en mano una carta del valor de esa formación.
+- Se mantiene "Llevar selección" para capturas de cartas de mesa.
+- No se elimina ni se desactiva ninguna de las funciones de captura.
+- Se conservan los botones en fila horizontal estilo teclas de piano,
+  el botón BURla, la revelación temporal de cartas del bot y las reglas
+  de soplada y captura de montada más carta suelta.
+- No se modifican las reglas de puntuación ni el resto de la interfaz.
+
+B1.5.17 · TURNO ÚNICO DEL BOT Y REVELACIÓN AMPLIADA
+--------------------------------------------------
+Construida directamente sobre B1.5.16.
+- Se corrige el flujo cuando el bot tiene una montada propia pendiente:
+  recoger la formación y consumir su carta de respaldo cuenta como la jugada
+  completa de ese turno. El bot ya no puede jugar otra carta inmediatamente
+  después dentro del mismo turno.
+- Después de recoger su formación, el bot cede el turno al jugador; si ambos
+  jugadores agotaron sus manos, continúa el reparto o finaliza la partida.
+- La revelación temporal de las jugadas del contrincante se amplía de 1.9 a
+  3 segundos para facilitar ver la carta jugada y las cartas recogidas.
+- Al recoger una montada pendiente, también se muestran la carta de respaldo
+  y las cartas que componían la formación.
+- Se conserva la interfaz, los botones horizontales, “Quitar montada”, BURla,
+  las reglas y las demás funciones de B1.5.16.
+
+Pruebas locales:
+- node --check: correcto.
+- Suite completa de pruebas automatizadas: todas pasan.
+- Nueva regresión test_bot_one_action_per_turn.js: verifica que recoger una
+  montada pendiente no permita consumir una segunda carta en ese turno y que
+  la jugada se revele visualmente.
+- Prueba táctil final en Safari/iPhone: pendiente.
+
+
+B1.5.18 · CONTROLES VISIBLES EN PANTALLA
+----------------------------
+- Base: B1.5.17. Se conserva el motor de juego y los cambios de turnos/revelación del bot.
+- Se reemplaza la hilera horizontal desplazable por una cuadrícula compacta de cuatro columnas.
+- Las ocho acciones quedan visibles en dos filas en pantallas móviles habituales, con textos ajustables y sin desplazamiento horizontal.
+- Se conservan Llevar selección/Quitar montada, Recoger formación, Montar, Aumentar, Queda, Dejar carta, Burla y Limpiar.
+- Pruebas locales: todas las pruebas test_*.js ejecutadas con éxito; sintaxis JavaScript validada con Node.
+- Pendiente: prueba real en Safari/iPhone.
+
+B1.5.19 · SELECCIÓN MANUAL PARA MONTADAS Y SUMAS
+------------------------------------------------
+Base: B1.5.18. Se conserva el diseño, los botones compactos y las reglas existentes.
+
+- Se elimina el cambio automático de la carta elegida en la mano cuando el
+  jugador toca una carta de mesa del mismo valor.
+- La carta de la mano elegida queda fija mientras se seleccionan una o varias
+  cartas sueltas de la mesa. Esto permite elegir, por ejemplo, 8 en la mano y
+  2+6 en la mesa para montar 8, siempre que se conserve el respaldo de 8.
+- Se conserva la selección múltiple de grupos independientes del mismo valor.
+- El As mantiene sus dos valores posibles (1 y 14) en el motor de partición;
+  la selección manual evita que una coincidencia de As cambie la carta elegida.
+- Se agrega prueba de regresión para asegurar que tocar 2 y 6 no reemplace el 8
+  elegido en la mano. Se actualiza la prueba anterior de igualdad automática,
+  porque ese comportamiento era precisamente el origen del bloqueo.
+
+Verificación local: sintaxis JavaScript correcta y todas las pruebas test_*.js
+aprobadas. Pendiente validación de partida completa en Safari/iPhone.
+
+B1.5.20 · PROTECCIÓN DE MONTADAS CON CARTAS DE PUNTO Y CAPTURA COMBINADA
+-----------------------------------------------------------------------
+Base: B1.5.19. Se trabaja directamente sobre el último ZIP entregado, sin
+reconstruir el proyecto ni cambiar la distribución compacta de botones.
+
+- Una montada que contiene una carta con punto queda bloqueada para aumentos
+  posteriores y no puede cambiar de dueño mediante una ampliación. Se aplica
+  al As, 2♠ (2 de patas) y 10♦ (dos puntos).
+- Se permite formar inicialmente una montada que contenga una carta de punto;
+  la formación queda protegida desde su creación. Si una carta con punto se
+  incorpora a una formación no protegida, esta queda protegida después.
+- El 7♠ no bloquea por sí solo, porque no tiene punto individual; cuenta para
+  la mayoría de espadas según el marcador vigente.
+- La protección no impide recoger una montada con una carta de su valor exacto.
+  Impide aumentarla o apropiársela mediante una ampliación.
+- El bot respeta la protección y no aumenta montadas que contengan cartas con
+  punto.
+- Al seleccionar una montada, se conservan también las cartas sueltas que el
+  jugador ya seleccionó. Se pueden recoger juntas si forman el mismo valor.
+  Ejemplo: una montada de 12 más una Q suelta, usando una Q de la mano; no se
+  duplica ninguna carta en las capturadas.
+- Se añade texto de ayuda para explicar que las cartas sueltas seleccionadas
+  junto con una montada deben formar el valor de esa montada.
+
+Pruebas locales adicionales:
+- test_point_locked_build.js: protección por As, 2♠ y 10♦; 7♠ no bloquea.
+- test_capture_build_plus_selected_loose.js: captura de montada 12 más Q suelta,
+  sin perder ni duplicar cartas.
+- Se ejecuta toda la suite test_*.js y node --check.
+- Prueba manual completa en Safari/iPhone: pendiente.
+
+B1.5.21 · NARRADOR VISUAL DE JUGADAS
+-----------------------------------
+Base: B1.5.20. Se conserva el juego, el motor de reglas, las cartas, las
+protecciones de montadas, el diseño de botones compactos y las funciones
+anteriores. El cambio se limita a explicar visualmente cada acción.
+
+- Se incorpora una pantalla superpuesta a pantalla completa, con fondo oscuro,
+  cartas ampliadas, actor de la jugada, ecuaciones y resultado.
+- Se muestra en capturas por igualdad y por suma (por ejemplo 5 = 5 o
+  2 + 2 = 4), capturas de varias combinaciones, recogida de montadas,
+  creación y aumento de montadas, QUEDA, descarte y soplada.
+- El narrador se aplica tanto al jugador como al contrincante.
+- Las jugadas consecutivas se encolan para que una soplada y la acción posterior
+  del bot no se tapen entre sí.
+- Cada explicación dura 3.2 segundos y también se puede cerrar antes con
+  «Continuar»; el turno del bot espera para no interrumpir la explicación.
+- El botón «Limpiar» pasa a decir «Limpiar selección» para aclarar que solo
+  desmarca cartas que todavía no se han jugado; no modifica cartas de la mesa.
+- Se conserva el historial de jugadas como registro adicional.
+
+Pruebas locales: suite completa test_*.js y sintaxis JavaScript con Node.
+Pendiente: prueba manual de partida completa en Safari/iPhone.
+
+
+B1.5.22 · DESHACER POR ETAPAS Y NARRADOR SOLO EN CAPTURAS
+---------------------------------------------------------
+Base: B1.5.21. Se conserva el motor, reglas, controles y diseño.
+
+- El antiguo botón Limpiar selección pasa a ser «Deshacer jugada».
+- Guarda instantáneas antes de cada acción que cambia el estado: jugadas del
+  usuario y del contrincante, capturas, montadas, descartes, recogidas y sopladas.
+- Cada pulsación retrocede exactamente una acción; se puede pulsar repetidamente
+  para retroceder por etapas, incluyendo acciones del contrincante.
+- Al deshacer se restaura mazo, manos, mesa, capturas, turno, historial, estado
+  de soplada y formaciones; se cancelan las animaciones y el turno automático
+  que pudieran interferir.
+- El narrador a pantalla completa queda reservado para acciones que recogen
+  cartas: capturas, recogida de formación y sopladas.
+- Dejar/descartar una carta, montar, aumentar y QUEDA ya no abren esa pantalla.
+
+Pruebas: suite test_*.js completa y sintaxis JavaScript con Node.
+Pendiente: prueba manual de partida completa en Safari/iPhone.
+
+
+B1.5.27 · CORRECCIÓN DE MONTAJE 4 + 7 = 11
+------------------------------------------------
+- Se corrige la formación humana: las cartas seleccionadas de la mesa son las que deben sumar el valor anunciado.
+- La carta del mismo valor seleccionada en la mano queda como respaldo reservado; no se suma otra vez a las cartas de la mesa ni se consume al montar.
+- Así, con 4 y 7 en la mesa y dos J (11) en la mano, se puede montar 11 respaldándolo con un J y usar el segundo J para capturar la formación completa.
+- Se conserva la lógica de captura de montadas, el bot y el resto de reglas/interfaz.
+- Prueba añadida: test_mount_4_7_with_jack.js.
+
+
+CORRECCIÓN DE MONTADA · PRUEBA 5 + 3 = 8
+----------------------------------------
+- Se conserva el flujo clásico: las cartas de mesa suman el valor de la carta
+  elegida, que queda como respaldo.
+- Se admite también que la carta elegida de la mano participe en la suma con
+  cartas de la mesa, dejando otra carta de la mano como respaldo.
+- Caso de regresión añadido: 5♠ de la mano + 3♥ de la mesa = montada de 8,
+  con 8♦ de la mano como respaldo.
+- Validación local: 25 pruebas originales y 1 prueba nueva; sintaxis JavaScript OK.
+
+
+VALIDACIÓN AMPLIADA DE MONTADAS HUMANAS
+--------------------------------------
+Se añadió una batería de casos para validar las dos formas de construir:
+1. Montada clásica: cartas de la mesa suman el valor de una carta de mano
+   que queda como respaldo.
+2. Montada combinada: una carta de mano participa en la suma con cartas de
+   la mesa y otra carta de mano queda como respaldo.
+
+Casos incluidos:
+- 5 de mano + 3 de mesa = 8, con otro 8 como respaldo.
+- 4 + 7 = 11, con J como respaldo.
+- 7 de mano + 6 de mesa = 13, con K como respaldo.
+- As usado como 1 y As como respaldo para montada de 14.
+- Sumas con tres o más cartas de mesa.
+- Dos grupos independientes del mismo valor.
+- Montada de 10 con varias cartas.
+- Rechazo cuando falta respaldo o la suma no coincide.
+
+Resultado local actual: 27 archivos de prueba aprobados (25 originales y
+2 pruebas nuevas), con sintaxis JavaScript correcta. Esto valida la lógica
+aislada; todavía no sustituye la prueba visual completa en Safari/iPhone.

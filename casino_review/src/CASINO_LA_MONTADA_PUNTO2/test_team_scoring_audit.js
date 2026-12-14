@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),html=fs.readFileSync(__dirname+'/index.html','utf8');
+const start=html.indexOf('function finalCardHTML'),end=html.indexOf('function render()',start);
+const cards=[{id:'a',rank:'A',suit:'♠'},{id:'10d',rank:'10',suit:'♦'},{id:'2s',rank:'2',suit:'♠'}];
+const ctx={gameMode:'double',isTeamMode:()=>true,captured:[cards,[],[],[]],finished:true,scoreBreakdown:()=>({total:8,spades:2,cardPoints:4,mostCards:3,mostSpades:1,aces:1,tenDiamonds:2,twoSpades:1}),pointClass:()=>'',finalCardHTML:c=>c.rank+c.suit};
+vm.createContext(ctx);vm.runInContext(html.slice(start,end),ctx);
+const out=ctx.finalPileHTML(0);
+if(!out.includes('4 PUNTOS INDIVIDUALES')) throw new Error('Team member must show only individual card points');
+if(out.includes('Mayoría de cartas: 3')||out.includes('Mayoría de espadas: 1')) throw new Error('Team majority bonuses must not be assigned to an individual member');
+if(!out.includes('Las mayorías se calculan una sola vez')) throw new Error('Team audit must explain shared majority scoring');
+console.log('PASS: team audit shows individual card points only; majority bonuses are team-level, not duplicated per player.');

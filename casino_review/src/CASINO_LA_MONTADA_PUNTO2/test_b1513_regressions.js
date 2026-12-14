@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),html=fs.readFileSync(__dirname+'/index.html','utf8');
+const a=html.indexOf('function pickTable('),b=html.indexOf('\nfunction pickBuild(',a);
+if(a<0||b<0)throw Error('pickTable not found');
+const qHand={id:'Q♦',rank:'Q',suit:'♦',v:12},seven={id:'7♠',rank:'7',suit:'♠',v:7},qTable={id:'Q♣',rank:'Q',suit:'♣',v:12};
+const c={gameMode:'two',humanSeat:0,isHumanTurn:()=>c.turn===0,turn:0,finished:false,table:[qTable],hands:[[seven,qHand],[]],selectedHand:'7♠',selectedTable:[],selectedBuild:null,isReservedCard:()=>false,msg:s=>c.message=s,render:()=>{}};
+vm.createContext(c);vm.runInContext(html.slice(a,b),c);c.pickTable('Q♣');
+if(c.selectedHand!=='7♠')throw Error("Table selection unexpectedly replaced the player chosen card: "+c.selectedHand);
+if(!c.selectedTable.includes('Q♣'))throw Error('The selected table card was not retained');
+console.log("PASS: selecting a matching table card preserves the player chosen hand card and table selection.");
+const start=html.indexOf('function findBuildTarget('),end=html.indexOf('\nfunction pendingMandatoryBuild(',start);
+const logic=html.slice(start,end);
+if(logic.includes('b.pendingOwner===player'))throw Error('Same-value own build still restricted to pending turn');
+if(!logic.includes("b.owner===player")||!logic.includes("b.v===target"))throw Error('Same-value own build extension rule missing');
+console.log('PASS: extending own same-value build is no longer restricted to the initial pending turn.');

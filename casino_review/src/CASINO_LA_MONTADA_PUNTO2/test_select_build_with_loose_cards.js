@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),html=fs.readFileSync(__dirname+'/index.html','utf8');
+const pickTable=html.match(/function pickTable\(id\)\{[\s\S]*?\n\}/)[0];
+const pickBuild=html.match(/function pickBuild\(id\)\{[\s\S]*?\n\}/)[0];
+const build={id:'B1',kind:'build',v:12},loose={id:'Q♥',kind:'card',rank:'Q',v:12};
+const ctx={gameMode:'two',humanSeat:0,isHumanTurn:()=>ctx.turn===0,turn:0,finished:false,table:[build,loose],selectedBuild:null,selectedTable:[],render:()=>{},msg:()=>{}};
+ctx.cardText=ctx.cardText||((c)=>c.rank+c.suit);ctx.groupEquation=ctx.groupEquation||((g,t)=>g.map(c=>c.rank+c.suit).join(' + ')+' = '+t);ctx.showPlayReveal=ctx.showPlayReveal||(()=>{});vm.createContext(ctx);vm.runInContext(pickTable+'\n'+pickBuild,ctx);
+ctx.pickTable('Q♥');ctx.pickTable('B1');
+if(ctx.selectedBuild!=='B1'||ctx.selectedTable[0]!=='Q♥')throw Error('Selecting loose card first then build must preserve both selections');
+ctx.selectedTable=[];ctx.selectedBuild=null;ctx.pickTable('B1');ctx.pickTable('Q♥');
+if(ctx.selectedBuild!=='B1'||ctx.selectedTable[0]!=='Q♥')throw Error('Selecting build first then loose card must preserve both selections');
+console.log('PASS: can select a 12-build and its loose matching 12 in either order');

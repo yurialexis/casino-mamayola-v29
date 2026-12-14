@@ -1,0 +1,20 @@
+const fs=require('fs'),vm=require('vm');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const fn=html.match(/function capture\(\)\{[\s\S]*?\n\}/)[0];
+const q={id:'Q♦',rank:'Q',suit:'♦',v:12};
+const rivalCards=[{id:'8♣',rank:'8',suit:'♣',v:8},{id:'4♣',rank:'4',suit:'♣',v:4}];
+const reserve={id:'Q♥',rank:'Q',suit:'♥',v:12};
+const build={id:'B1',kind:'build',v:12,cards:rivalCards,groups:[rivalCards],owner:1,pendingOwner:1,reserveId:reserve.id,locked:false};
+const ctx={gameMode:'two',humanSeat:0,isHumanTurn:()=>ctx.turn===0,turn:0,finished:false,selectedHand:q.id,selectedBuild:'B1',selectedTable:[],hands:[[q],[reserve]],table:[build],captured:[[],[]],lastCapturer:null,
+ isReservedCard:()=>false,canBack:(c,v)=>c.v===v||(c.rank==='A'&&v===14),handCard:(p,id)=>{const i=ctx.hands[p].findIndex(c=>c.id===id);return i<0?null:ctx.hands[p].splice(i,1)[0]},log:()=>{},clearAfterMove:()=>{ctx.turn=1},msg:(s)=>{throw new Error(s)}};
+ctx.isPointCard=c=>!!c&&(c.rank==='A'||(c.rank==='2'&&c.suit==='♠')||(c.rank==='10'&&c.suit==='♦'));ctx.containsPointCard=a=>(a||[]).some(ctx.isPointCard);ctx.cardText=ctx.cardText||((c)=>c.rank+c.suit);ctx.groupEquation=ctx.groupEquation||((g,t)=>g.map(c=>c.rank+c.suit).join(' + ')+' = '+t);ctx.showPlayReveal=ctx.showPlayReveal||(()=>{});vm.createContext(ctx);const helper=html.match(/function findAllCaptureGroups\([\s\S]*?\n\}/)[0];vm.runInContext(helper,ctx);vm.runInContext(fn,ctx);
+ctx.capture();
+if(ctx.table.length!==0)throw new Error('Opponent build should be removed after exact-value capture');
+if(ctx.captured[0].length!==3)throw new Error('Player should capture played Q plus both cards in the build');
+if(ctx.hands[1].length!==1||ctx.hands[1][0].id!=='Q♥')throw new Error('Opponent backup must stay in opponent hand');
+console.log('PASS human captures rival 12-build with Q; rival reserve stays in hand');
+const bot=html.match(/function botTurn\(\)\{[\s\S]*?\n\}/)[0];
+if(!/x\.kind==='build'&&x\.owner!==1&&canBack\(c,x\.v\)/.test(bot))throw new Error('Bot must capture human build with exact value');
+console.log('PASS bot can capture human build with exact value');
+if(!/selectedBuild===x\.id\?'selected':''/.test(html))throw new Error('Build selected state not visible');
+console.log('PASS selected build has visible selection state');

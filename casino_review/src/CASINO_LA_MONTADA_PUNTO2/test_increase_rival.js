@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),html=fs.readFileSync(__dirname+'/index.html','utf8');
+const fn=html.match(/function increaseBuild\(\)\{[\s\S]*?\n\}/)[0];
+const five={id:'5♥',rank:'5',suit:'♥',v:5},ace={id:'A♦',rank:'A',suit:'♦',v:1};
+const b={id:'B1',kind:'build',v:9,cards:[{id:'5♦',rank:'5',suit:'♦',v:5},{id:'4♦',rank:'4',suit:'♦',v:4}],groups:[[{id:'5♦',rank:'5',suit:'♦',v:5},{id:'4♦',rank:'4',suit:'♦',v:4}]],owner:1,pendingOwner:1,reserveId:'9♠',locked:false};
+const ctx={gameMode:'two',humanSeat:0,isHumanTurn:()=>ctx.turn===0,turn:0,selectedHand:five.id,selectedBuild:b.id,hands:[[five,ace],[{id:'9♠',rank:'9',suit:'♠',v:9}]],table:[b],isReservedCard:()=>false,canBack:(c,t)=>c.v===t||(c.rank==='A'&&t===14),handCard:(p,id)=>{let i=ctx.hands[p].findIndex(c=>c.id===id);return i<0?null:ctx.hands[p].splice(i,1)[0]},log:()=>{},msg:(m)=>{ctx.lastMessage=m},clearAfterMove:()=>{}};
+ctx.isPointCard=c=>!!c&&(c.rank==='A'||(c.rank==='2'&&c.suit==='♠')||(c.rank==='10'&&c.suit==='♦'));ctx.containsPointCard=a=>(a||[]).some(ctx.isPointCard);ctx.cardText=ctx.cardText||((c)=>c.rank+c.suit);ctx.groupEquation=ctx.groupEquation||((g,t)=>g.map(c=>c.rank+c.suit).join(' + ')+' = '+t);ctx.showPlayReveal=ctx.showPlayReveal||(()=>{});vm.createContext(ctx);vm.runInContext(fn,ctx);ctx.increaseBuild();
+if(b.v!==14||b.owner!==0||b.pendingOwner!==0||b.reserveId!=='A♦')throw Error('Ownership/value/reserve not transferred correctly');
+if(!b.groups.some(g=>g.length===1&&g[0].id==='5♥'))throw Error('Added 5 is not represented in visible build groups');
+if(ctx.hands[0].length!==1||ctx.hands[0][0].id!=='A♦')throw Error('As backup should remain in human hand');
+if(ctx.hands[1].length!==1||ctx.hands[1][0].id!=='9♠')throw Error('Opponent reserve should remain in opponent hand');
+console.log('PASS player adds 5 to rival 9-build; becomes own 14-build; As reserved; old reserve untouched');
+if(!/function pointClass\(c\)/.test(html)||!/double-point/.test(html)||!/gold-point/.test(html)||!/spade-point/.test(html))throw Error('Point-color coding missing');
+console.log('PASS visual classes for 2♠, 10♦, Aces, and other spades');

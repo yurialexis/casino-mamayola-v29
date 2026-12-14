@@ -1,0 +1,19 @@
+CORRECCION QUEDA SOBRE MONTADA PROTEGIDA - PUNTO 4
+
+Se corrigio el flujo comun declareQueda():
+- QUEDA puede reforzar una montada existente del propio jugador/equipo aunque contenga una carta de punto y este protegida.
+- La carta jugada debe coincidir exactamente con el valor de la montada.
+- Debe permanecer una segunda carta valida como respaldo.
+- La jugada no cambia el valor de la montada.
+- La montada conserva su proteccion si ya estaba bloqueada.
+- No se permite usar QUEDA sobre una montada rival.
+- La proteccion contra AUMENTAR montadas con puntos sigue intacta.
+
+La correccion esta en el motor compartido, por lo que se aplica a las modalidades
+que utilizan declareQueda(): 2 jugadores, 3 jugadores, 4 individuales, 2 contra 2
+y Doble Manejo. Esto se valido con pruebas unitarias del motor, no con una prueba
+manual completa de cada interfaz en un dispositivo.
+
+Prueba nueva: test_queda_locked_build_same_value.js
+Ejecucion local: 44/44 pruebas test_*.js aprobadas.
+Sintaxis del JavaScript inline: aprobada con node --check.

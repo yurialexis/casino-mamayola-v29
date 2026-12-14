@@ -1,0 +1,11 @@
+LA MONTADA - PUNTO 4
+Corrección: prioridad de captura directa sobre MONTAR
+
+- Si la carta elegida en la mano tiene una carta igual disponible en la mesa y la selección permite una captura válida, el botón MONTAR queda deshabilitado.
+- La acción MONTAR también rechaza esa jugada aunque se invoque directamente; indica usar LLEVAR SELECCIÓN.
+- La condición ya no depende de que haya dos o más grupos completos: una sola coincidencia directa también tiene prioridad.
+- QUEDA conserva su regla independiente: la corrección NO bloquea QUEDA cuando se juega una carta igual y se mantiene el respaldo requerido.
+- La comprobación está en la lógica compartida, por lo que se aplica a los modos que usan el mismo motor: 2, 3, 4, 2 contra 2 y Doble Manejo.
+
+Validación local: 42 pruebas automatizadas aprobadas y sintaxis JavaScript validada.
+Pendiente: prueba táctil/visual en dispositivo real.

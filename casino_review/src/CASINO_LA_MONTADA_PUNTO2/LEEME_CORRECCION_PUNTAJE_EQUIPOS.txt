@@ -1,0 +1,16 @@
+CORRECCION DE PUNTAJE - PUNTO 4
+
+Se conserva el sistema de puntuacion:
+- Cada As: 1 punto.
+- 10 de oro: 2 puntos.
+- 2 de espadas (patito): 1 punto.
+- Mayor cantidad de cartas capturadas: 3 puntos.
+- Mayor cantidad de espadas: 1 punto.
+
+En modalidades individuales (2, 3 y 4 jugadores), las mayorias se comparan entre jugadores.
+En 2 contra 2 y Doble Manejo, se suman las cartas capturadas de los dos integrantes de cada equipo y las dos mayorias se calculan una sola vez por equipo.
+
+Correccion visual del acta: en modalidades por equipos, cada ficha individual muestra solamente sus puntos por cartas especiales. Ya no atribuye puntos de mayoria a un jugador individual. El marcador del equipo muestra el total compartido y sus bonificaciones de mayoria una sola vez.
+
+No se modificaron las reglas de reparto, jugadas, capturas, montadas, QUEDA ni turnos.
+Pruebas automatizadas incluidas: 47.

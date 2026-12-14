@@ -1,0 +1,25 @@
+CORRECCIÓN PUNTO 4 — RECOGER MONTADA + SUMAS SUELTAS
+
+Base: CASINO_LA_MONTADA_PUNTO4_CAPTURA_MONTADA_MAS_SUMAS.zip
+
+Problema corregido:
+La acción obligatoria «Recoger formación» consumía la carta de respaldo y recogía las cartas de la montada, pero dejaba en la mesa combinaciones sueltas que sumaban el mismo valor.
+
+Comportamiento nuevo:
+- Al recoger una montada pendiente de valor 13, el motor también recoge las combinaciones sueltas compatibles de la mesa, por ejemplo 9+4.
+- La carta de respaldo se consume una sola vez.
+- Cada carta de la mesa se captura una sola vez.
+- Se conserva el propietario/puesto activo, incluido el puesto 3 en Doble Manejo.
+- La acción normal «Llevar selección» mantiene su comportamiento; esta corrección cubre la ruta separada «Recoger formación».
+- Se conserva el resto del motor y las modalidades existentes.
+
+Prueba añadida:
+test_collect_formation_plus_loose_sum.js
+Caso: puesto activo 3 en Doble Manejo, montada 13 respaldada por K♠ y cartas sueltas 9♣+4♠. Al recoger la formación, las cinco cartas deben pasar a las capturas del puesto 3 y la mesa queda sin esa formación ni esas cartas.
+
+Validación local:
+- Sintaxis JavaScript del script principal: aprobada.
+- 46 archivos de prueba automatizada: aprobados.
+- Integridad del ZIP: comprobada.
+
+La prueba automatizada no sustituye la prueba visual/táctil en iPhone y Cloudflare.

@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const src=fs.readFileSync(new URL('../index.js',import.meta.url),'utf8');
+const stateBlock=src.slice(src.indexOf('} else if (msg.type==="game-state")'),src.indexOf('} else if (msg.type==="leave")'));
+assert.match(stateBlock,/const initialState=!this\.room\.state && this\.room\.actionNo===0 && !pending/);
+assert.match(stateBlock,/Number\(msg\.actionNo\)!==pending\.actionNo/);
+assert.match(stateBlock,/Number\(msg\.turnId\)!==pending\.turnId/);
+assert.match(stateBlock,/El estado debe confirmar la acción pendiente de este turno/);
+assert.match(src,/if \(Number\(msg\.stateRevision\)!==Number\(this\.room\.revision\)/);
+console.log('OK: solo se acepta estado inicial o snapshot asociado a la acción pendiente y turno correctos.');

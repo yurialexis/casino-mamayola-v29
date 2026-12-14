@@ -1,0 +1,45 @@
+LA MONTADA — PUNTO 4 + DOBLE MANEJO + MESA HORIZONTAL
+
+Base: CASINO_LA_MONTADA_B1_5_27_MONTADAS_VALIDACION_AMPLIADA.
+
+Implementado en esta etapa:
+- Selector de partida: 2 jugadores (modo original) o 3 jugadores individuales.
+- En tres jugadores: 4 cartas para cada jugador y 1 carta inicial boca arriba en la mesa.
+- Repartos sucesivos de 4 cartas por jugador y tres repartos normales de 4 cartas por jugador y un último reparto de 5 cartas por jugador (4 + 4 + 4 + 5 = 17 cartas por jugador).
+- Dos contrincantes independientes, con manos ocultas y montones de capturas separados.
+- Turnos circulares: jugador 1, jugador 2 y jugador humano, según quién inicia.
+- Los bots actúan uno por turno y conservan las reglas compartidas de captura, montadas, respaldo y soplada.
+- Las montadas creadas/aumentadas por cada bot quedan asignadas al jugador correcto.
+- Puntaje de mayoría comparado contra ambos rivales; los empates no dan bonificación.
+- Acta final y desglose de capturas para los tres jugadores.
+
+Validación automática:
+- Sintaxis JavaScript comprobada.
+- Suite completa de regresión incluida: 34 archivos de prueba ejecutados correctamente en la actualización Doble Manejo.
+- Prueba adicional de reparto 3P: 4 cartas cada uno + carta inicial en mesa, tandas posteriores y repartos de 4, 4 y 5 cartas por jugador después del reparto inicial de 4.
+- Prueba de puntaje con tres jugadores y empate de mayorías.
+
+IMPORTANTE:
+- Esta entrega corresponde solamente al PUNTO 2. No incluye modo de cuatro jugadores ni equipos.
+- El sorteo inicial en tres jugadores selecciona aleatoriamente al iniciador; el sorteo por extracción de cartas se deja para una etapa posterior si así se decide.
+- Se bloquea Montar cuando la selección permite una captura completa en varios grupos e incluye una carta de igual valor (por ejemplo Q de mano captura Q + 8 + 4 de la mesa). La misma validación aplica a 2 y 3 jugadores.
+- Las pruebas automáticas no sustituyen una prueba visual/manual en Safari del iPhone. Se entrega para que puedas probarlo y reportar correcciones.
+- El modo original de dos jugadores se conserva y sus pruebas de regresión pasan.
+
+CORRECCIÓN GLOBAL DE CAPTURAS (08-12-2026)
+- Al capturar con una carta de valor N, el motor busca todos los grupos completos y disjuntos de cartas sueltas que sumen N, no solamente el grupo seleccionado.
+- También recoge las montadas de ese mismo valor en la misma jugada.
+- Aplica a la función compartida de captura humana, por lo que cubre las modalidades de 2, 3, 4 individuales y 2 contra 2.
+- Se agregó test_capture_all_compatible_groups.js con escenarios para 8, 10, 12 y 13.
+
+
+ACTUALIZACIÓN DOBLE MANEJO + MESA HORIZONTAL (08-12-2026)
+- La modalidad antes llamada “2 contra 2” se presenta como “Doble manejo”.
+- El usuario controla los puestos 1 y 3 (índices 0 y 2) desde el mismo panel inferior.
+- Cuando el turno corresponde al puesto 3, su mano se convierte en la mano activa del panel inferior y usa los mismos botones de captura, recoger formación, montar, aumentar, queda, dejar carta, burla y deshacer.
+- Los puestos 2 y 4 (índices 1 y 3) siguen siendo bots rivales. Las parejas continúan cruzadas: 1+3 contra 2+4. Las capturas se mantienen separadas por puesto y el puntaje se suma por equipo.
+- La mano del segundo puesto humano permanece visible en el panel de jugadores; las cartas de los bots siguen ocultas.
+- Se agregó distribución CSS panorámica para teléfonos en orientación horizontal: mesa central, puestos alrededor y controles compactos. El usuario gira físicamente el teléfono; la página no fuerza la orientación.
+- Se agregó test_double_management.js para comprobar la alternancia del segundo puesto humano y el turno del bot rival.
+- Se conservaron las funciones de reglas, captura, montadas, respaldo, soplada, reparto y puntuación; los cambios funcionales se limitan a la asignación del turno humano y la presentación.
+- Validación de sintaxis JavaScript y suite de regresión: verificación en esta entrega. La prueba visual final debe realizarse en Safari/iPhone en horizontal.

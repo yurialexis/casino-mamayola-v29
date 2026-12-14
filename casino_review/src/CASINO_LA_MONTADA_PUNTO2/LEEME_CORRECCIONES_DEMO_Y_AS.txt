@@ -1,0 +1,18 @@
+CORRECCIONES - 10 DICIEMBRE 2026
+
+1. As y aumento de montadas:
+   - El As (carta de punto) no puede agregarse a una montada para aumentarla de 10 a 11.
+   - El botón Aumentar se desactiva cuando se selecciona el As, 2 de espadas o 10 de oros.
+   - La protección se valida también dentro de increaseBuild(), para impedir que una acción indirecta la evada.
+   - El As sigue conservando su valor 1 en sumas y su posibilidad especial de respaldar 14 según las reglas existentes.
+
+2. Nuevo modo DEMO 1 VS 1 - DOS MANOS:
+   - Dos jugadores, sin bots.
+   - El usuario controla los puestos 1 y 2 desde el mismo dispositivo.
+   - Ambas manos se muestran visibles simultáneamente.
+   - Solo se puede seleccionar y jugar la mano del puesto cuyo turno está activo.
+   - Se conserva el motor de turnos, capturas, montadas, QUEDA, reservas, sopladas y puntuación.
+   - Reparto de dos jugadores: 5-4-4-4-5.
+
+Base: CASINO_LA_MONTADA_QUEDA_FIJO_SOLO_CAPTURA_IGUAL.zip
+No se reconstruyó el juego desde cero.

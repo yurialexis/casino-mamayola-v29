@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {validateBotAction} from '../engine-bridge.js';
+const room={status:'playing',host:'host-token',turnClock:{seat:2,turnId:9,deadline:120000,botActive:true}};
+const move={seat:2,turnId:9,actionName:'capture',payload:{handCard:'h2',tableCards:['t1']}};
+assert.equal(validateBotAction(move,room,true,120001).ok,true,'El anfitrión puede remitir una acción válida tras el vencimiento.');
+assert.equal(validateBotAction(move,room,false,120001).ok,false,'Otro jugador no puede hacerse pasar por el bot.');
+assert.equal(validateBotAction(move,{...room,turnClock:{...room.turnClock,botActive:false}},true,120001).ok,false,'No se admite bot antes del relevo.');
+assert.equal(validateBotAction(move,room,true,119999).ok,false,'No se admite bot antes de vencer el reloj.');
+assert.equal(validateBotAction({...move,turnId:8},room,true,120001).ok,false,'No se admite acción de otro turno.');
+assert.equal(validateBotAction({...move,seat:1},room,true,120001).ok,false,'No se admite acción para otro puesto.');
+console.log('6 bot-action gate checks passed');

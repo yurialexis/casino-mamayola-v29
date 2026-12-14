@@ -1,0 +1,20 @@
+LA MONTADA · PUNTO 4 · AYUDA ENTRE COMPAÑEROS
+
+Base de trabajo: CASINO_LA_MONTADA_PUNTO4_DOBLE_MANEJO_RESPALDO_POR_PUESTO.zip
+
+Cambio incorporado:
+- En Doble Manejo, el puesto humano activo puede seleccionar una formación que pertenece al otro puesto de su mismo equipo y aportar una carta del mismo valor.
+- La acción aparece como “Ayudar compañero” cuando se selecciona la formación aliada y una carta compatible.
+- La carta aportada se incorpora a la formación existente. No crea una suma nueva, no cambia el valor, no reemplaza ni consume el respaldo original y no captura la formación.
+- En 2 contra 2, el bot compañero puede realizar la misma ayuda aportando una carta exacta del valor de la formación aliada.
+- Los bots rivales mantienen la posibilidad de capturar la formación completa con una carta del valor anunciado.
+- Los modos individuales de 2, 3 y 4 jugadores no reciben la regla de ayuda entre compañeros.
+
+Validación:
+- 41/41 pruebas automatizadas pasaron.
+- JavaScript comprobado con node --check.
+- Prueba específica: carta K aportada a montada 13 en Doble Manejo; reserva original intacta.
+- Prueba de aislamiento: modos individuales no activan ayuda entre compañeros.
+- Prueba estructural del bot compañero en 2 contra 2.
+
+Nota: las pruebas automatizadas verifican las reglas y el código; queda pendiente la prueba táctil/visual final en el iPhone.

@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const a=html.indexOf('function claimSoplada(){'),b=html.indexOf('\nfunction msg(',a),fn=html.slice(a,b);
+const fourD={id:'4D',rank:'4',suit:'♦',v:4,kind:'card'},fourH={id:'4H',rank:'4',suit:'♥',v:4,kind:'card'};
+const nine={id:'9S',rank:'9',suit:'♠',v:9,kind:'card'};
+const ctx={gameMode:'four',humanSeat:0,turn:0,isHumanTurn:()=>true,finished:false,missedCapture:null,table:[fourD,nine,fourH],selectedTable:['4D','4H'],captured:[[],[],[],[]],lastCapturer:null,log:()=>{},msg:s=>ctx.message=s,render:()=>{},saveUndo:()=>{},cardText:c=>c.rank+c.suit,showPlayReveal:()=>{},selectedBuild:null};
+vm.createContext(ctx);vm.runInContext(fn,ctx);ctx.claimSoplada();
+assert.strictEqual(ctx.captured[0].length,2,'Any equal loose pair must be claimable without a missedCapture flag');
+assert.strictEqual(ctx.table.length,1,'Only the explicitly selected pair should be captured');
+assert.strictEqual(ctx.table[0].id,'9S','Unselected cards must remain on the table');
+assert.strictEqual(ctx.turn,0,'Burla must not consume the turn');
+console.log('PASS: BURla can claim any explicitly selected equal pair later, without a pending missedCapture, and does not consume the turn.');

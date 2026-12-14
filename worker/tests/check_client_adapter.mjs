@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+const source=fs.readFileSync(new URL('../../public/online-engine-adapter.js',import.meta.url),'utf8');
+const events=[];
+class CustomEvent { constructor(type,init){this.type=type;this.detail=init.detail;} }
+const context={window:null,globalThis:null,CustomEvent,dispatchEvent:e=>events.push(e)};
+context.window=context; context.globalThis=context;
+vm.runInNewContext(source,context);
+let sent=[]; const socket={readyState:1,send:s=>sent.push(JSON.parse(s))};
+let seat=1, clock={seat:1,turnId:7,botActive:false};
+const a=context.MamayolaOnlineAdapter.createAdapter(()=>socket,()=>seat,()=>clock);
+const ok=a.sendAction('capture',{cardId:'c1'});
+if(!ok.ok||sent.length!==1||sent[0].turnId!==7||sent[0].seat!==1)throw Error('valid action envelope failed');
+a.receive({type:'action-ack',actionId:ok.actionId});
+if(a.pendingCount()!==0)throw Error('ack did not clear pending action');
+clock={seat:1,turnId:7,botActive:true};
+if(a.sendAction('capture',{}).ok)throw Error('human action allowed while bot active');
+clock={seat:0,turnId:8,botActive:false};
+if(a.sendAction('capture',{}).ok)throw Error('action allowed for wrong seat');
+a.receive({type:'action',actionNo:2});
+if(events.length!==1||events[0].type!=='mamayola:action')throw Error('incoming action event missing');
+console.log('client adapter: 5 checks passed');

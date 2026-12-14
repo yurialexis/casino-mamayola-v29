@@ -1,0 +1,32 @@
+CASINO · LA MONTADA — PUNTO 3
+CUATRO JUGADORES INDIVIDUALES (SIN EQUIPOS)
+
+Esta versión parte del Punto 2 corregido y añade la modalidad de cuatro jugadores individuales.
+
+MODALIDADES DISPONIBLES
+- 2 jugadores: modo clásico conservado.
+- 3 jugadores individuales: tú y dos contrincantes, conservando el reparto especial existente de 4, 4, 4 y 5 cartas por jugador, con carta inicial en mesa.
+- 4 jugadores individuales: tú y tres contrincantes. Cada jugador tiene mano, turno, capturas y puntaje propios. No hay equipos ni cartas compartidas entre jugadores.
+
+REPARTO PARA CUATRO JUGADORES
+- Primera tanda: 4 cartas por jugador.
+- Segunda tanda: 4 cartas por jugador.
+- Tercera tanda: 5 cartas por jugador.
+- No se coloca carta inicial en la mesa en esta modalidad.
+
+TURNO Y PUNTAJE
+- El sorteo elige aleatoriamente quién comienza entre los cuatro participantes.
+- El turno rota entre los cuatro asientos.
+- Cada contrincante automático juega con su propia mano.
+- Las mayorías de cartas y espadas se comparan contra los otros tres jugadores; en empate no se otorga bonificación.
+- El acta final muestra las capturas y el resultado de cada participante.
+
+VALIDACIÓN LOCAL
+- JavaScript: sintaxis verificada.
+- Pruebas automáticas incluidas: 30.
+- Resultado de las pruebas: todas aprobadas.
+
+Pendiente de validación visual en Safari/iPhone y prueba manual completa de una partida de cuatro jugadores. Esta versión no implementa equipos 2 contra 2; eso corresponde al siguiente punto.
+
+
+ACTUALIZACIÓN: Se añadió el botón permanente «Reiniciar» en la barra superior. Está disponible durante la preparación, la partida y los resultados, en todas las modalidades existentes. Reinicia la partida actual y conserva la modalidad seleccionada.

@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const a=html.indexOf('function claimSoplada(){'),b=html.indexOf('\nfunction msg(',a),fn=html.slice(a,b);
+const c1={id:'5H',rank:'5',suit:'♥',v:5},c2={id:'5C',rank:'5',suit:'♣',v:5};
+const ctx={gameMode:'demo',humanSeat:0,turn:0,isHumanTurn:()=>true,finished:false,missedCapture:{player:1,rank:'5',ids:['5H','5C']},table:[c1,c2],selectedTable:[],captured:[[],[]],lastCapturer:null,log:()=>{},msg:s=>ctx.message=s,render:()=>{},saveUndo:()=>{},cardText:c=>c.rank+c.suit,groupEquation:()=>'',showPlayReveal:()=>{}};
+vm.createContext(ctx);vm.runInContext(fn,ctx);ctx.claimSoplada();
+assert.strictEqual(ctx.captured[0].length,0,'Burla must not capture without selecting pair');
+assert.strictEqual(ctx.table.length,2);
+ctx.selectedTable=['5H','5C'];ctx.claimSoplada();
+assert.strictEqual(ctx.captured[0].length,2,'Burla captures after selecting both equal cards');
+assert.strictEqual(ctx.table.length,0);
+console.log('PASS: BURla requires selecting exactly the two equal cards.');

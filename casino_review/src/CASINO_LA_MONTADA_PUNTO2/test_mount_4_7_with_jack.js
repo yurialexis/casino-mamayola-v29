@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),html=fs.readFileSync(__dirname+'/index.html','utf8');
+const fn=n=>html.match(new RegExp('function '+n+'\\([^]*?\\n\\}'))[0];
+const source=[fn('partitionIntoGroups'),fn('findHumanBuildTarget')].join('\n');
+const mk=(rank,suit)=>({id:rank+suit,rank,suit,v:rank==='A'?1:rank==='J'?11:rank==='Q'?12:rank==='K'?13:Number(rank)});
+const played=mk('J','♦'),backup=mk('J','♠'),four=mk('4','♣'),seven=mk('7','♥');
+const ctx={table:[],canBack:(c,t)=>c.v===t||(c.rank==='A'&&t===14),isReservedCard:()=>false,containsPointCard:()=>false};
+vm.createContext(ctx);vm.runInContext(source+';this.findHumanBuildTarget=findHumanBuildTarget;',ctx);
+const result=ctx.findHumanBuildTarget(played,[four,seven],[played,backup],0,false);
+if(result)throw Error('No debe permitir 4+7=11 usando J solo como respaldo: no se jugó ninguna carta de mano.');
+console.log('PASS: 4+7 no se monta si la J elegida no participa; no hay jugada sin consumir carta.');

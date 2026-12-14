@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const src=fs.readFileSync(new URL('../index.js',import.meta.url),'utf8');
+assert.match(src,/const turnCommitted=String\(msg\.actionName\)!=="claim-soplada"/);
+assert.match(src,/this\.room\.pendingTurnCommit=\{actionNo:action\.actionNo,turnId:action\.turnId,seat:action\.seat,source:"player",turnCommitted,baseRevision:this\.room\.revision\}/);
+assert.match(src,/this\.room\.pendingTurnCommit=\{actionNo:action\.actionNo,turnId:action\.turnId,seat:action\.seat,source:"assistant-bot",turnCommitted,baseRevision:this\.room\.revision\}/);
+assert.match(src,/if \(pending\.turnCommitted\) \{\s*await this\.advanceTurnClock\(pending\.seat\);\s*\} else \{/);
+assert.match(src,/reason:"claim-soplada-committed"/);
+assert.match(src,/turnCommitted:!!pending\.turnCommitted/);
+console.log('BURLA: conserva puesto, turnId y vencimiento tras confirmar su nuevo estado; 6 comprobaciones aprobadas.');

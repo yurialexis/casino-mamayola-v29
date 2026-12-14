@@ -1,0 +1,14 @@
+CORRECCIÓN: PROTECCIÓN DE MONTADAS CONTRA EL CONTRINCANTE
+
+Se trabajó sobre la última versión disponible del proyecto, conservando el motor y las funciones existentes.
+
+Regla aplicada al comportamiento de los bots:
+- Una montada rival de 1 o 2 cartas puede aumentarse agregando una carta válida, sin superar 3 cartas.
+- Una montada rival que ya tiene 3 cartas o más no puede ser aumentada por el bot.
+- El bot no crea una nueva montada que contenga más de 3 cartas.
+- La ayuda del compañero tampoco aumenta una formación que ya tenga 3 cartas o más.
+- Se conserva el bloqueo existente cuando la formación contiene una carta que otorga punto (A, 2♠ o 10♦).
+
+La restricción se aplica en el motor común de botTurn(), por lo que cubre los modos que utilizan ese turno automatizado.
+
+Pruebas: se ejecutó la suite de pruebas JavaScript incluida y una prueba adicional para la protección de montadas.

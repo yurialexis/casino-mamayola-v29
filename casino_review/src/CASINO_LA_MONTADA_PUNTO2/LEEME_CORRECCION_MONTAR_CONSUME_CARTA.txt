@@ -1,0 +1,13 @@
+CORRECCIÓN: MONTAR DEBE CONSUMIR LA CARTA JUGADA
+
+Regla aplicada en el motor común:
+- Para MONTAR, la carta seleccionada de la mano debe participar en el mismo grupo de suma que al menos una carta seleccionada de la mesa.
+- La carta jugada se retira de la mano y pasa a la formación.
+- Una segunda carta válida de la mano queda como respaldo.
+- Ya no se permite montar únicamente cartas de la mesa y dejar intacta la carta seleccionada como si se hubiera realizado una jugada.
+- Si la carta seleccionada queda como grupo individual y las cartas de la mesa forman otra suma aparte, la operación se rechaza.
+- QUEDA conserva su regla separada: la carta jugada debe coincidir con el valor de la formación y se requiere otra carta igual como respaldo.
+- La misma validación de participación de la carta jugada se aplica a la IA de los bots.
+
+Prueba de regresión agregada: test_mount_requires_played_card.js
+Se actualizaron las pruebas que antes consideraban válida una montada sin consumir la carta seleccionada.
